@@ -24,6 +24,9 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
 // zh/tl/vi cover core labels only; missing keys fall back to English.
 const STRINGS: Record<Language, Record<string, string>> = {
   en: {
+    'findhelp.retry': 'Try again',
+    'footer.email': 'Email us',
+    'footer.source': 'Source code on GitHub',
     'language.label': 'Language',
     'language.selectAria': 'Language selection',
     'mt.notice': 'These translations are machine-assisted and may contain mistakes. The English version is the official one.',
@@ -342,6 +345,9 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   es: {
+    'findhelp.retry': 'Intentar de nuevo',
+    'footer.email': 'Escríbenos',
+    'footer.source': 'Código fuente en GitHub',
     'language.label': 'Idioma',
     'language.selectAria': 'Selección de idioma',
     'mt.notice': 'Estas traducciones se hicieron con ayuda de una máquina y pueden tener errores. La versión en inglés es la oficial.',
@@ -660,6 +666,9 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   zh: {
+    'findhelp.retry': '重试',
+    'footer.email': '给我们发邮件',
+    'footer.source': 'GitHub 上的源代码',
     'language.label': '语言',
     'language.selectAria': '语言选择',
     'mt.notice': '这些翻译由机器辅助完成，可能有错误。以英文版本为准。',
@@ -944,6 +953,9 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   tl: {
+    'findhelp.retry': 'Subukan muli',
+    'footer.email': 'Mag-email sa amin',
+    'footer.source': 'Source code sa GitHub',
     'language.label': 'Wika',
     'language.selectAria': 'Pagpili ng wika',
     'mt.notice': 'Ang mga salin na ito ay ginawa sa tulong ng makina at maaaring may mga mali. Ang bersyong Ingles ang opisyal.',
@@ -1228,6 +1240,9 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   vi: {
+    'findhelp.retry': 'Thử lại',
+    'footer.email': 'Gửi email cho chúng tôi',
+    'footer.source': 'Mã nguồn trên GitHub',
     'language.label': 'Ngôn ngữ',
     'language.selectAria': 'Chọn ngôn ngữ',
     'mt.notice': 'Các bản dịch này được thực hiện với sự hỗ trợ của máy và có thể có sai sót. Bản tiếng Anh là bản chính thức.',
@@ -1514,6 +1529,9 @@ const STRINGS: Record<Language, Record<string, string>> = {
   // falls back to English via t(); the "machine-assisted, under review" banner
   // (mt.notice) tells users so. Machine-drafted, pending native review.
   pl: {
+    'findhelp.retry': 'Spróbuj ponownie',
+    'footer.email': 'Napisz do nas',
+    'footer.source': 'Kod źródłowy na GitHub',
     'mt.notice': 'Te tłumaczenia powstały z pomocą maszyny i mogą zawierać błędy. Wersja angielska jest wersją oficjalną.',
     'chat.welcome': 'Zapytaj o mieszkanie, pieniądze, naprawy domu lub świadczenia publiczne. Odpowiedzi pisze sztuczna inteligencja na podstawie źródeł organizacji pomocy prawnej i urzędów, podaje te źródła i wskazuje organizację, która może pomóc. To informacje ogólne, a nie porada prawna.',
     'chat.placeholder': 'Wpisz swoje pytanie…',

@@ -98,7 +98,7 @@ function shareText(bot: AskResponse, t: (k: string) => string): string {
     if (o.description) lines.push(o.description)
   }
   if (bot.disclaimer) lines.push('', bot.disclaimer)
-  if (bot.handoff) lines.push('', `${t('chat.getLegalHelp')}: ${bot.handoff.name}${bot.handoff.url ? ` — ${bot.handoff.url}` : ''}`)
+  if (bot.handoff) lines.push('', `${t('chat.getLegalHelp')}: ${bot.handoff.name}${bot.handoff.url ? `: ${bot.handoff.url}` : ''}`)
   lines.push('', ', Rights Within Reach · rightswithinreach.org')
   return lines.filter((l) => l !== undefined).join('\n')
 }
@@ -258,7 +258,7 @@ export default function Chat() {
 
       <main id="main" aria-label={t('chat.conversationAria')}>
       <div className="chat-topic-strip">
-        <div style={{ display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+        <div className="answer-card-top">
           <span className="topic-pill">{t('chat.live')}</span>
           <span className="topic-strip-count">{messages.length} {messages.length === 1 ? t('chat.question') : t('chat.questions')}</span>
         </div>
@@ -319,7 +319,7 @@ export default function Chat() {
           </section>
 
           <form ref={formRef} className="input-bar" onSubmit={handleSubmit} aria-label={t('chat.askAria')}>
-            <label htmlFor="chat-input" style={{ position: 'absolute', width: 1, height: 1, padding: 0, margin: -1, overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
+            <label htmlFor="chat-input" className="sr-only">
               {t('chat.typeQuestion')}
             </label>
             <textarea
@@ -345,8 +345,8 @@ export default function Chat() {
                 setInput(base && text ? `${base} ${text}` : base + text)
               }}
             />
-            <button type="submit" className="send-btn" aria-label={t('chat.send')} disabled={loading || !input.trim()}>
-              <Icon name="send" size={28} />
+            <button type="submit" className="send-btn" aria-label={t('chat.send')} aria-busy={loading} disabled={loading || !input.trim()}>
+              {loading ? <span className="spinner" aria-hidden="true" /> : <Icon name="send" size={24} />}
             </button>
           </form>
         </>
@@ -639,17 +639,16 @@ function HandoffCTA({ handoff }: { handoff: NonNullable<AskResponse['handoff']> 
   const { t } = useLanguage()
   const url = handoff.url ? (handoff.url.startsWith('http') ? handoff.url : `https://${handoff.url}`) : undefined
   return (
-    <div className="handoff-cta" style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid var(--line, #e4ded3)' }}>
-      <p className="handoff-prompt" style={{ margin: '0 0 0.5rem', fontSize: '0.92rem', color: 'var(--mute)' }}>
+    <div className="handoff-cta">
+      <p className="handoff-prompt">
         {t('chat.handoffPrompt')}
       </p>
       {url ? (
-        <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-burgundy"
-           style={{ minHeight: '3rem', justifyContent: 'center', width: '100%' }}>
-          {t('chat.getLegalHelp')}: {handoff.name} ↗
+        <a href={url} target="_blank" rel="noopener noreferrer" className="btn btn-burgundy btn-block external">
+          {t('chat.getLegalHelp')}: {handoff.name}
         </a>
       ) : (
-        <p style={{ margin: 0 }}>{handoff.name}</p>
+        <p>{handoff.name}</p>
       )}
     </div>
   )
@@ -703,7 +702,7 @@ function AnswerCard({ bot, id, speech, language, shareUrl }: { bot: AskResponse;
       {bot.local_orgs && bot.local_orgs.length > 0 && (
         <section className="answer-section">
           <SectionHead title={t('chat.localOrgs')} id={`${id}:orgs`} text={localOrgsSpeech(bot.local_orgs)} speech={speech} language={language} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+          <div className="contact-list">
             {bot.local_orgs.map((o, i) => {
               const tel = o.phone ? o.phone.replace(/[^0-9]/g, '') : ''
               const web = orgHref(o.url)
@@ -717,12 +716,12 @@ function AnswerCard({ bot, id, speech, language, shareUrl }: { bot: AskResponse;
                   )}
                   <div className="contact-actions">
                     {tel && (
-                      <a href={`tel:${tel}`} className="btn btn-burgundy" style={{ minHeight: '3rem', justifyContent: 'center' }}>
+                      <a href={`tel:${tel}`} className="btn btn-burgundy">
                         {t('chat.callNow')} {o.phone}
                       </a>
                     )}
                     {web && (
-                      <a href={web} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ minHeight: '3rem', justifyContent: 'center' }}>
+                      <a href={web} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
                         {t('chat.visitSite')}
                       </a>
                     )}
@@ -779,12 +778,12 @@ function ContactCard({ contact }: { contact: NonNullable<AskResponse['contact']>
       </div>
       <div className="contact-actions">
         {contact.phone && (
-          <a href={tel} className="btn btn-burgundy" style={{ minHeight: '3rem', justifyContent: 'center' }}>
+          <a href={tel} className="btn btn-burgundy">
             {t('chat.callNow')}
           </a>
         )}
         {web && (
-          <a href={web} target="_blank" rel="noopener noreferrer" className="btn btn-outline" style={{ minHeight: '3rem', justifyContent: 'center' }}>
+          <a href={web} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
             {t('chat.visitSite')}
           </a>
         )}
@@ -828,7 +827,7 @@ function RefusalCard({ bot, id, speech, language }: { bot: AskResponse; id: stri
   return (
     <article className="refuse-card" aria-label={t('chat.refuseAria')}>
       <div className="answer-card-top">
-        <p className="serif refuse-title" style={{ margin: 0 }}>{bot.answer}</p>
+        <p className="serif refuse-title">{bot.answer}</p>
         <ReadAloudButton id={id} text={spokenText(bot)} speech={speech} language={language} />
       </div>
       <p className="refuse-body">{t('chat.refuseBody')}</p>
@@ -837,17 +836,17 @@ function RefusalCard({ bot, id, speech, language }: { bot: AskResponse; id: stri
         <div className="refuse-org-head">
           <div className="refuse-org-badge" aria-hidden="true">CP</div>
           <div>
-            <p className="serif" style={{ margin: 0, fontSize: '1.2rem', color: 'var(--midnight)' }}>{org.name}</p>
-            <p style={{ margin: 0, fontSize: '0.82rem', color: 'var(--mute)' }}>{orgText(org.sub, language)}</p>
+            <p className="serif org-name">{org.name}</p>
+            <p className="org-sub">{orgText(org.sub, language)}</p>
           </div>
         </div>
-        <p style={{ margin: '0.7rem 0', fontSize: '0.92rem', lineHeight: 1.5, color: 'var(--ink)' }}>{orgText(org.description, language)}</p>
-        <div className="org-stats" style={{ marginBottom: 0 }}>
-          <div className="stat" style={{ background: 'var(--cream)' }}>
+        <p className="org-desc">{orgText(org.description, language)}</p>
+        <div className="org-stats">
+          <div className="stat stat-raised">
             <p className="stat-label">{t('chat.phone')}</p>
             <p className="stat-val"><a href={`tel:${org.phone.replace(/[^0-9]/g, '')}`}>{org.phone}</a></p>
           </div>
-          <div className="stat" style={{ background: 'var(--cream)' }}>
+          <div className="stat stat-raised">
             <p className="stat-label">{t('chat.hours')}</p>
             <p className="stat-val">{orgText(org.hours, language)}</p>
           </div>
@@ -855,10 +854,10 @@ function RefusalCard({ bot, id, speech, language }: { bot: AskResponse; id: stri
       </div>
 
       <div className="refuse-buttons">
-        <a href={`tel:${org.phone.replace(/[^0-9]/g, '')}`} className="btn btn-burgundy" style={{ flex: 1, minHeight: '3.2rem', justifyContent: 'center' }}>
+        <a href={`tel:${org.phone.replace(/[^0-9]/g, '')}`} className="btn btn-burgundy">
           {t('chat.callNow')}
         </a>
-        <a href="/resources" className="btn btn-outline" style={{ justifyContent: 'center' }}>{t('chat.moreOptions')}</a>
+        <Link to="/resources" className="btn btn-outline">{t('chat.moreOptions')}</Link>
       </div>
 
       {bot.handoff && <HandoffCTA handoff={bot.handoff} />}
@@ -874,8 +873,17 @@ function LoadingMessage() {
         <span className="msg-bot-icon-img" aria-hidden="true" />
         <span>Rights Within Reach</span>
       </div>
-      <article className="answer-card" aria-live="polite" aria-busy="true">
-        <p className="answer-text">{t('chat.searching')}</p>
+      <article className="answer-card answer-loading" aria-live="polite" aria-busy="true">
+        <p className="answer-loading-status"><span className="spinner" aria-hidden="true" />{t('chat.searching')}</p>
+        <div aria-hidden="true">
+          <span className="skeleton skeleton-line" style={{ width: '92%' }} />
+          <span className="skeleton skeleton-line" style={{ width: '84%' }} />
+          <span className="skeleton skeleton-line" style={{ width: '60%' }} />
+        </div>
+        <div className="answer-key" aria-hidden="true">
+          <span className="skeleton skeleton-line" style={{ width: '40%' }} />
+          <span className="skeleton skeleton-line" style={{ width: '70%' }} />
+        </div>
       </article>
     </div>
   )

@@ -21,30 +21,52 @@ import Accessibility from './pages/Accessibility'
 import About from './pages/About'
 import { MovingNav } from './components/MovingNav'
 
-const PAGE_TITLES: Record<string, string> = {
-  '/': 'Rights Within Reach, Free legal information for Illinois',
-  '/chat': 'Chat, Rights Within Reach',
-  '/housing': 'Housing & Rent, Rights Within Reach',
-  '/money': 'Money & Debt, Rights Within Reach',
-  '/repairs': 'Home Repairs, Rights Within Reach',
-  '/benefits': 'Public Benefits, Rights Within Reach',
-  '/resources': 'Resources, Rights Within Reach',
-  '/deadline': 'Deadline helper, Rights Within Reach',
-  '/privacy': 'Privacy Policy, Rights Within Reach',
-  '/terms': 'Terms of Use, Rights Within Reach',
-  '/cookies': 'Cookie Policy, Rights Within Reach',
-  '/refunds': 'Refund Policy, Rights Within Reach',
-  '/accessibility': 'Accessibility, Rights Within Reach',
-  '/about': 'About & contact, Rights Within Reach',
+const SITE_NAME = 'Rights Within Reach'
+const SITE_URL = 'https://www.rightswithinreach.org'
+const DEFAULT_DESCRIPTION =
+  'Free, plain-language legal information for Illinois residents on housing, money and debt, home repairs, and public benefits. Answers cite their sources and point you to legal aid. Available in several languages.'
+
+// Title and description for each route (WCAG 2.4.2, and what search engines
+// and link previews show).
+const PAGE_META: Record<string, { title: string; description: string }> = {
+  '/': { title: `${SITE_NAME} | Free legal information for Illinois`, description: DEFAULT_DESCRIPTION },
+  '/chat': { title: `Ask a question | ${SITE_NAME}`, description: 'Ask a housing, money, repair, or benefits question in your own words. Get a plain-language answer with its sources and an organization that can help.' },
+  '/housing': { title: `Housing and rent | ${SITE_NAME}`, description: 'Illinois tenant rights in plain language: rent increases, security deposits, repairs, heat, and how evictions work, with the laws they come from.' },
+  '/money': { title: `Money and debt | ${SITE_NAME}`, description: 'Plain-language information for Illinois residents about unpaid wages, utility shutoffs, debt collectors, and wage garnishment.' },
+  '/repairs': { title: `Home repairs | ${SITE_NAME}`, description: 'Illinois and Chicago programs that help homeowners pay for roof, heating, plumbing, and accessibility repairs, and how to apply.' },
+  '/benefits': { title: `Public benefits | ${SITE_NAME}`, description: 'How SNAP, Medicaid, All Kids, and energy assistance work in Illinois, who qualifies, and what to do if you are denied.' },
+  '/resources': { title: `Find legal help | ${SITE_NAME}`, description: 'Free and low-cost legal aid, government, and nonprofit organizations that serve Illinois residents, with phone numbers and what to bring.' },
+  '/deadline': { title: `Deadline helper | ${SITE_NAME}`, description: 'Enter the date something happened and how many days you have, and see the date your deadline falls on. A date calculator, not legal advice.' },
+  '/privacy': { title: `Privacy policy | ${SITE_NAME}`, description: 'What Rights Within Reach collects, what it does not, and how your questions are handled.' },
+  '/terms': { title: `Terms of use | ${SITE_NAME}`, description: 'The terms for using Rights Within Reach, a free legal information service. Not legal advice.' },
+  '/cookies': { title: `Cookie policy | ${SITE_NAME}`, description: 'Rights Within Reach sets no cookies and loads no advertising or analytics. Here is the small amount of browser storage it does use.' },
+  '/refunds': { title: `Refund policy | ${SITE_NAME}`, description: 'Rights Within Reach is free to use and never charges for information.' },
+  '/accessibility': { title: `Accessibility | ${SITE_NAME}`, description: 'How Rights Within Reach supports screen readers, keyboard use, larger text, read aloud, and translations, and how to report a problem.' },
+  '/about': { title: `About and contact | ${SITE_NAME}`, description: 'Who runs Rights Within Reach, how answers are produced, and how to get in touch.' },
 }
 
-// Updates page title and scrolls to top on each route change (WCAG 2.4.2).
-// Also focuses #main so screen-reader users land at the right place.
+function setMeta(selector: string, attr: 'content' | 'href', value: string) {
+  const el = document.head.querySelector(selector)
+  if (el) el.setAttribute(attr, value)
+}
+
+// Updates title and meta tags, scrolls to top on each route change, and moves
+// focus to #main so screen-reader users land at the right place.
 function RouteEffects() {
   const { pathname } = useLocation()
 
   useEffect(() => {
-    document.title = PAGE_TITLES[pathname] ?? 'Rights Within Reach'
+    const meta = PAGE_META[pathname] ?? { title: SITE_NAME, description: DEFAULT_DESCRIPTION }
+    const url = `${SITE_URL}${pathname === '/' ? '/' : pathname}`
+    document.title = meta.title
+    setMeta('meta[name="description"]', 'content', meta.description)
+    setMeta('meta[property="og:title"]', 'content', meta.title)
+    setMeta('meta[property="og:description"]', 'content', meta.description)
+    setMeta('meta[property="og:url"]', 'content', url)
+    setMeta('meta[name="twitter:title"]', 'content', meta.title)
+    setMeta('meta[name="twitter:description"]', 'content', meta.description)
+    setMeta('link[rel="canonical"]', 'href', url)
+
     window.scrollTo({ top: 0 })
     const main = document.getElementById('main')
     if (main) {

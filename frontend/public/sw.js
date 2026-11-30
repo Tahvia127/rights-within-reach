@@ -7,7 +7,7 @@
  *    boots offline (all topic/resource content is bundled client-side, so it works).
  *  - other same-origin GETs (JS/CSS/fonts/icons): stale-while-revalidate.
  */
-const CACHE = 'rwr-v1'
+const CACHE = 'rwr-v2'
 const SHELL = '/'
 
 self.addEventListener('install', (event) => {

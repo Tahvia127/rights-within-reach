@@ -10,6 +10,10 @@ export function SiteFooter() {
         <div className="footer-col">
           <div className="footer-wordmark-img" role="img" aria-label="Rights Within Reach" />
           <p>{t('footer.tagline')}</p>
+          <div className="footer-contact">
+            <a href={`mailto:${SITE.email}`}>{t('footer.email')}</a>
+            <a href={SITE.repo} target="_blank" rel="noopener noreferrer">{t('footer.source')}</a>
+          </div>
         </div>
         <div className="footer-col">
           <h2>{t('footer.topics')}</h2>
@@ -40,13 +44,14 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <p className="footer-disclaim">{t('footer.disclaimer')}</p>
-      <p className="footer-operator">
-        {t('footer.operatedBy')} {SITE.operator}, Chicago, Illinois.{' '}
-        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-        <br />
-        © {SITE.copyrightYear} {SITE.operator}
-      </p>
+      <div className="footer-bottom">
+        <p className="footer-disclaim">{t('footer.disclaimer')}</p>
+        <p className="footer-operator">
+          {t('footer.operatedBy')} {SITE.operator}, Chicago, Illinois.{' '}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          {' · '}© {SITE.copyrightYear} {SITE.operator}
+        </p>
+      </div>
     </footer>
   )
 }
