@@ -4,7 +4,6 @@ import { SkipLink } from '../components/SkipLink'
 import { LanguageStrip } from '../components/LanguageStrip'
 import { SiteHeader } from '../components/SiteHeader'
 import { SiteFooter } from '../components/SiteFooter'
-import { Icon } from '../lib/icons'
 import { ReadAloud } from '../components/ReadAloud'
 import { useLanguage, Language } from '../lib/translations'
 
@@ -49,11 +48,8 @@ export default function Deadline() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">{t('nav.home')}</Link> · {t('deadline.crumb')}
           </nav>
-          <div className="topic-hero-icon-wrap" aria-hidden="true">
-            <Icon name="calendar" size={36} />
-          </div>
           <div className="section-head">
-            <h1 className="serif topic-page-title">{t('deadline.title')}</h1>
+            <h1 className="topic-page-title">{t('deadline.title')}</h1>
             <ReadAloud id="deadline" />
           </div>
           <p className="topic-page-sub">{t('deadline.sub')}</p>

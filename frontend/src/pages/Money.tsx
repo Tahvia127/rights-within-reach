@@ -24,7 +24,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   en: {
     parentLabel: 'Money & Debt',
     eyebrow: 'Money & debt',
-    title: 'Your rights with debt, wages, and utilities.',
+    title: 'Your rights with *debt*, wages, and utilities.',
     sub: 'Wage garnishment, debt collector harassment, utility shutoffs, predatory loans, and how to push back.',
     quickNav: [
       { id: 'summary', label: 'Summary' },
@@ -65,7 +65,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   es: {
     parentLabel: 'Dinero y deudas',
     eyebrow: 'Dinero y deudas',
-    title: 'Tus derechos con deudas, salarios y servicios públicos.',
+    title: 'Tus derechos con *deudas*, salarios y servicios públicos.',
     sub: 'Embargo de salario, acoso de cobradores, cortes de servicios, préstamos abusivos y cómo defenderte.',
     quickNav: [
       { id: 'summary', label: 'Resumen' },

@@ -24,7 +24,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   en: {
     parentLabel: 'Housing & Rent',
     eyebrow: 'Housing & rent',
-    title: 'Your rights as a tenant in Illinois.',
+    title: 'Your rights as a *tenant* in Illinois.',
     sub: 'Eviction, rent increases, security deposits, repairs, and what to do if your landlord breaks the rules.',
     quickNav: [
       { id: 'summary', label: 'Summary' },
@@ -65,7 +65,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   es: {
     parentLabel: 'Vivienda y renta',
     eyebrow: 'Vivienda y renta',
-    title: 'Tus derechos como inquilino en Illinois.',
+    title: 'Tus derechos como *inquilino* en Illinois.',
     sub: 'Desalojo, aumentos de renta, depósitos de seguridad, reparaciones y qué hacer si tu casero rompe las reglas.',
     quickNav: [
       { id: 'summary', label: 'Resumen' },

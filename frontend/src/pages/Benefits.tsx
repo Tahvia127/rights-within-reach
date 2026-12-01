@@ -24,7 +24,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   en: {
     parentLabel: 'Public Benefits',
     eyebrow: 'Public benefits',
-    title: 'SNAP, Medicaid, and other support.',
+    title: 'SNAP, Medicaid, and other *support*.',
     sub: 'Eligibility, how to apply, and what to do if you have been denied or your benefits were cut off.',
     quickNav: [
       { id: 'summary', label: 'Summary' },
@@ -67,7 +67,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   es: {
     parentLabel: 'Beneficios públicos',
     eyebrow: 'Beneficios públicos',
-    title: 'SNAP, Medicaid y otros apoyos.',
+    title: 'SNAP, Medicaid y otros *apoyos*.',
     sub: 'Elegibilidad, cómo solicitar, y qué hacer si te negaron o te cortaron los beneficios.',
     quickNav: [
       { id: 'summary', label: 'Resumen' },

@@ -25,14 +25,22 @@ Sections use `--section-y` (96px desktop, 64px phone). Cards use 24px padding
 
 ## Type
 
-- Headings: Fraunces, weight 600, soft and wonk axes off.
-- Body: Poppins, 400 for text and 500 or 600 for emphasis and controls.
+The look is editorial: light serif headlines with one italic accent word, small
+spaced uppercase labels, hairline rules, and plenty of space.
+
+- Headings: Fraunces. Light (350) for h1 and h2, regular (400) for smaller headings.
+- Italic accent: mark one word or phrase in a heading's translation string with
+  asterisks, for example `'Know your *rights*.'`, and render it with `emph()` from
+  `src/lib/emph.tsx`. Use at most one accent per heading. Languages without a marked
+  word simply render plain.
+- Body: DM Sans, 400 for text and 500 for labels, list titles, and controls.
 
 | Token | Size | Line height | Use |
 |---|---|---|---|
-| `--text-display` | 56 (40 phone) | 1.05 | Home hero only |
-| `--text-h1` | 44 (36 phone) | 1.1 | Page titles |
-| `--text-h2` | 32 (28 phone) | 1.15 | Section titles |
+| `--text-display` | 72 (48 phone) | 1 | Home hero only |
+| `--text-stat` | 56 (40 phone) | 1 | Impact numbers |
+| `--text-h1` | 48 (36 phone) | 1.05 | Page titles, closing call to action |
+| `--text-h2` | 40 (32 phone) | 1.1 | Section titles |
 | `--text-h3` | 24 (22 phone) | 1.25 | Sub-sections, referral titles |
 | `--text-h4` | 20 | 1.3 | Card titles |
 | `--text-lg` | 20 | 1.5 | Lead paragraphs |
@@ -47,12 +55,13 @@ Semantic tokens only. Dark mode redefines the same tokens under `.dark`.
 - Surfaces: `--color-bg` (warm paper), `--color-surface` (cards), `--color-sunken` (nested panels).
 - Text: `--color-text`, `--color-text-muted`, `--color-heading` (navy).
 - Chrome: `--color-chrome` (navy header, footer, secondary buttons).
-- Accent: `--color-accent` (burgundy). Used for the primary action, eyebrows, and links. Nothing else.
+- Accent: `--color-accent` (burgundy). Used for the primary action and links. Nothing else.
+- Eyebrows (small uppercase labels) are muted text, not accent colored.
 - Status: `--color-success`, `--color-warning-*`, `--color-danger`. Only for status, never decoration.
 
 ## Components
 
-- One radius for everything: `--radius` (8px). Only spinners are round.
+- One radius for everything: `--radius` (4px). Only spinners are round.
 - Cards are flat: 1px `--color-border`, no shadow. Linked cards darken their border on hover and never move.
 - Only floating layers (speech settings popover, phone bottom nav) get `--shadow-overlay`.
 - Buttons: `.btn` plus one of `.btn-burgundy` (primary), `.btn-midnight` (secondary), `.btn-outline` (tertiary). Height 48px.
@@ -72,3 +81,13 @@ Semantic tokens only. Dark mode redefines the same tokens under `.dark`.
 - Container: `--container` (1152px), gutter 24px (16px phones).
 - Content is left aligned on a single grid. Long-form text is capped at `--prose` (42rem).
 - Below 768px the header links collapse and the bottom nav takes over.
+
+## Editorial patterns
+
+- **Split section** (`.split`): heading block on the left (5 columns), content on the right (7 columns). Stacks below 1080px.
+- **Row list** (`.row-list`, `.row-link`): hairline-ruled rows with a title, a muted description, and a square arrow button. Used for the topic directory and the organization list.
+- **Impact numbers** (`.stats`): four large serif figures on a navy top rule, each with a short label. Only use real figures from the project (sources in `data/rights_sources.csv`, organizations on the Resources page).
+- **Principles band** (`.section-midnight` with `.principles`): navy band, 2x2 grid of numbered items, each with a thin top rule.
+- **Accordion** (`.accordion`, native `<details>`): FAQ questions as ruled rows with a plus/minus marker. The first item starts open.
+- **Numbered steps** (`.step-list`): ruled rows with a light serif `01`, `02` counter instead of filled boxes.
+- Section backgrounds alternate between paper (`--color-bg`), a darker paper band (`.section-paper`), and navy.

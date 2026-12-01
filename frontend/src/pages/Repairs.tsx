@@ -24,7 +24,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   en: {
     parentLabel: 'Home Repairs',
     eyebrow: 'Home repairs',
-    title: 'Grants to fix up your home.',
+    title: 'Grants to fix up your *home*.',
     sub: 'Free and low-cost programs for roof, heating, plumbing, accessibility, and emergency repairs in Illinois.',
     quickNav: [
       { id: 'summary', label: 'Summary' },
@@ -68,7 +68,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
   es: {
     parentLabel: 'Reparaciones del hogar',
     eyebrow: 'Reparaciones del hogar',
-    title: 'Ayudas para arreglar tu casa.',
+    title: 'Ayudas para arreglar tu *casa*.',
     sub: 'Programas gratuitos y de bajo costo para techo, calefacción, plomería, accesibilidad y reparaciones de emergencia en Illinois.',
     quickNav: [
       { id: 'summary', label: 'Resumen' },
