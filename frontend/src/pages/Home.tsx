@@ -10,14 +10,12 @@ import { ReadAloud } from '../components/ReadAloud'
 import { emph } from '../lib/emph'
 
 const TOPICS: { to: string; key: string; tint: string }[] = [
-  { to: '/housing', key: 'housing', tint: 'tile-blush' },
-  { to: '/money', key: 'money', tint: 'tile-sky' },
-  { to: '/repairs', key: 'repairs', tint: 'tile-sage' },
-  { to: '/benefits', key: 'benefits', tint: 'tile-butter' },
+  { to: '/housing', key: 'housing', tint: 'fill-navy' },
+  { to: '/money', key: 'money', tint: 'fill-paper' },
+  { to: '/repairs', key: 'repairs', tint: 'fill-paper' },
+  { to: '/benefits', key: 'benefits', tint: 'fill-burgundy' },
 ]
 
-// Language names are shown in their own script, so they need no translation.
-const LANGUAGE_NAMES = ['English', 'Español', '中文', 'Tagalog', 'Tiếng Việt', 'Polski']
 
 // Figures come from the project itself: data/rights_sources.csv (130+ tracked
 // sources) and the Resources page directory (44 organizations).
@@ -84,20 +82,6 @@ export default function Home() {
             </ul>
           </div>
         </section>
-
-        {/* Decorative strip: the four topics and the six languages. Hidden from
-            screen readers because it repeats content found elsewhere. */}
-        <div className="marquee" aria-hidden="true">
-          <div className="marquee-track">
-            {[0, 1].map((copy) => (
-              <span key={copy} className="marquee-group">
-                {[...TOPICS.map(({ key }) => t(`home.topic.${key}.title`)), ...LANGUAGE_NAMES].map((label) => (
-                  <span key={label} className="marquee-item">{label}</span>
-                ))}
-              </span>
-            ))}
-          </div>
-        </div>
 
         {/* Topic directory: colored tiles */}
         <section className="section section-paper" id="topics" aria-labelledby="topics-title" data-readable>
