@@ -12,6 +12,6 @@ export const SITE = {
   email: 'hello@rightswithinreach.org',
   repo: 'https://github.com/Tahvia127/rights-within-reach',
   /** Bump whenever a legal page changes in substance. */
-  legalUpdated: 'October 6, 2026',
+  legalUpdated: 'December 1, 2026',
   copyrightYear: 2026,
 } as const

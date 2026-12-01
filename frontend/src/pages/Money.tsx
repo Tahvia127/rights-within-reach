@@ -55,7 +55,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
     referral: {
       sticker: 'Start here', title: 'CARPLS, Free Legal Aid Hotline',
       orgName: 'Cook County legal hotline', orgSub: 'Free advice on debt, consumer issues, and more',
-      orgDesc: 'Call to speak with a lawyer about debt collection, garnishment, or utility shutoffs. CARPLS handles thousands of consumer cases each year and can tell you whether a collector is breaking the law.',
+      orgDesc: 'Call to speak with a lawyer about debt collection, garnishment, or utility shutoffs. They can tell you whether a collector is breaking the law.',
       phoneLabel: 'Phone', phone: '312-738-9200', hoursLabel: 'Hours', hours: 'Mon to Fri, 9 to 4:30',
       bringLabel: 'Have these ready', bring: ['Account statements', 'Collection letters', 'A call log', 'Pay stubs'],
       callBtn: 'Call CARPLS →', otherBtn: 'See other orgs',
@@ -96,7 +96,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
     referral: {
       sticker: 'Empieza aquí', title: 'CARPLS, Free Legal Aid Hotline',
       orgName: 'Línea legal del Condado de Cook', orgSub: 'Consejo gratis sobre deudas, problemas del consumidor y más',
-      orgDesc: 'Llama para hablar con un abogado sobre cobro de deudas, embargo o cortes de servicios. CARPLS maneja miles de casos de consumidores cada año y puede decirte si un cobrador está violando la ley.',
+      orgDesc: 'Llama para hablar con un abogado sobre cobro de deudas, embargo o cortes de servicios. Pueden decirte si un cobrador está violando la ley.',
       phoneLabel: 'Teléfono', phone: '312-738-9200', hoursLabel: 'Horario', hours: 'Lun to Vie, 9 to 4:30',
       bringLabel: 'Ten esto a la mano', bring: ['Estados de cuenta', 'Cartas de cobro', 'Un registro de llamadas', 'Talones de pago'],
       callBtn: 'Llamar a CARPLS →', otherBtn: 'Ver otras organizaciones',
@@ -137,7 +137,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
     referral: {
       sticker: '从这里开始', title: 'CARPLS, Free Legal Aid Hotline',
       orgName: '库克县法律热线', orgSub: '关于债务、消费者问题等的免费咨询',
-      orgDesc: '致电与律师讨论债务催收、工资扣押或停水停电问题。CARPLS 每年处理数千起消费者案件，可以告诉您催债人是否违法。',
+      orgDesc: '致电与律师讨论债务催收、工资扣押或停水停电问题。他们可以告诉您催债人是否违法。',
       phoneLabel: '电话', phone: '312-738-9200', hoursLabel: '时间', hours: '周一至周五, 9 to 4:30',
       bringLabel: '请准备好这些', bring: ['账户对账单', '催收信件', '通话记录', '工资单'],
       callBtn: '致电 CARPLS →', otherBtn: '查看其他机构',
@@ -178,7 +178,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
     referral: {
       sticker: 'Magsimula dito', title: 'CARPLS, Free Legal Aid Hotline',
       orgName: 'Legal hotline ng Cook County', orgSub: 'Libreng payo sa utang, mga isyu ng mamimili, at iba pa',
-      orgDesc: 'Tumawag para makausap ang isang abogado tungkol sa pangongolekta ng utang, garnishment, o pagputol ng utility. Humahawak ang CARPLS ng libu-libong kaso ng mamimili kada taon at masasabi nila kung lumalabag sa batas ang isang maniningil.',
+      orgDesc: 'Tumawag para makausap ang isang abogado tungkol sa pangongolekta ng utang, garnishment, o pagputol ng utility. Masasabi nila kung lumalabag sa batas ang isang maniningil.',
       phoneLabel: 'Telepono', phone: '312-738-9200', hoursLabel: 'Oras', hours: 'Lun to Biy, 9 to 4:30',
       bringLabel: 'Ihanda ang mga ito', bring: ['Mga account statement', 'Mga sulat ng pangongolekta', 'Isang log ng tawag', 'Mga pay stub'],
       callBtn: 'Tawagan ang CARPLS →', otherBtn: 'Tingnan ang ibang organisasyon',
@@ -219,7 +219,7 @@ const CONTENT: Record<'en', TopicContent> & Partial<Record<Language, TopicConten
     referral: {
       sticker: 'Bắt đầu ở đây', title: 'CARPLS, Free Legal Aid Hotline',
       orgName: 'Đường dây pháp lý Quận Cook', orgSub: 'Tư vấn miễn phí về nợ, vấn đề người tiêu dùng, và hơn thế nữa',
-      orgDesc: 'Gọi để nói chuyện với luật sư về việc đòi nợ, khấu trừ lương, hoặc cắt tiện ích. CARPLS xử lý hàng nghìn vụ người tiêu dùng mỗi năm và có thể cho bạn biết liệu một người đòi nợ có đang vi phạm luật hay không.',
+      orgDesc: 'Gọi để nói chuyện với luật sư về việc đòi nợ, khấu trừ lương, hoặc cắt tiện ích. Họ có thể cho bạn biết liệu một người đòi nợ có đang vi phạm luật hay không.',
       phoneLabel: 'Điện thoại', phone: '312-738-9200', hoursLabel: 'Giờ', hours: 'Thứ 2 to Thứ 6, 9 to 4:30',
       bringLabel: 'Chuẩn bị sẵn những thứ này', bring: ['Sao kê tài khoản', 'Thư đòi nợ', 'Nhật ký cuộc gọi', 'Phiếu lương'],
       callBtn: 'Gọi CARPLS →', otherBtn: 'Xem tổ chức khác',
@@ -251,7 +251,7 @@ export default function Money() {
 function ReferralCard({ r }: { r: Referral }) {
   const tel = `tel:${r.phone.replace(/[^0-9]/g, '')}`
   return (
-    <aside className="referral" aria-label="Featured referral">
+    <section className="referral" aria-label="Featured referral">
       <div className="referral-sticker" aria-hidden="true">{r.sticker}</div>
       <h3 className="serif referral-title">{r.title}</h3>
       <div className="referral-org">
@@ -278,6 +278,6 @@ function ReferralCard({ r }: { r: Referral }) {
         </a>
         <Link to="/resources" className="btn btn-outline">{r.otherBtn}</Link>
       </div>
-    </aside>
+    </section>
   )
 }

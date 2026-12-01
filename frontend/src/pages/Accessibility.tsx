@@ -22,8 +22,8 @@ export default function Accessibility() {
         <li>“Listen” buttons that read sections and answers aloud, with speed and voice settings.</li>
         <li>Voice input for questions, in browsers that support it.</li>
         <li>Headings, landmarks, labels, and status messages for screen readers.</li>
-        <li>A pause button for the moving banner on the home page, and reduced motion when your device asks for it.</li>
-        <li>Plain-language writing, in six languages.</li>
+        <li>Reduced motion when your device asks for it.</li>
+        <li>Plain-language writing. The site can be switched to English, Spanish, Chinese, Tagalog, Vietnamese, or Polish. The Polish version is partly translated so far, and some text still appears in English.</li>
       </ul>
 
       <h2>How we check</h2>
