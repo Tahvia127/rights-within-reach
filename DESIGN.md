@@ -25,16 +25,16 @@ Sections use `--section-y` (96px desktop, 64px phone). Cards use 24px padding
 
 ## Type
 
-The look is friendly and structured: bold soft serif headlines with one
-highlighted word, a rounded sans for reading, and small mono stickers for labels.
+The look is friendly and bold: soft heavy serif headlines with one burgundy
+underlined word, a rounded sans for reading, and plenty of space.
 
-- Headings: Fraunces with its soft and "wonky" axes on (`'SOFT' 100, 'WONK' 1`). Bold (700) for h1 and h2 and big numbers, semibold (600) for smaller headings.
-- Highlighted accent: mark one word or phrase in a heading's translation string with
+- Headings: Fraunces with its soft and "wonky" axes on (`'SOFT' 100, 'WONK' 1`). Bold (700) for h1, h2 and big numbers, semibold (600) for smaller headings.
+- Accent word: mark one word or phrase in a heading's translation string with
   asterisks, for example `'Know your *rights*.'`, and render it with `emph()` from
-  `src/lib/emph.tsx`. It shows as a pink highlighter block (`--color-mark`) behind the word.
+  `src/lib/emph.tsx`. It shows in burgundy with a thick underline (a lighter burgundy on navy).
   Use at most one accent per heading. Languages without a marked word simply render plain.
 - Body: Poppins, 400 for text, 500 and 600 for labels and controls.
-- Labels: eyebrows, numbered stickers and the marquee use the system monospace stack (`--font-label`), uppercase, in a tinted pill. No extra font is downloaded.
+- Eyebrows: Poppins, uppercase, semibold, burgundy, led by a tiny speech bubble.
 
 | Token | Size | Line height | Use |
 |---|---|---|---|
@@ -51,26 +51,23 @@ highlighted word, a rounded sans for reading, and small mono stickers for labels
 
 ## Color
 
-Semantic tokens only. Dark mode redefines the same tokens under `.dark`.
+Only the brand palette: navy, burgundy and warm paper. Semantic tokens only; dark mode redefines the same tokens under `.dark`.
 
-- Surfaces: `--color-bg` (warm paper), `--color-surface` (cards), `--color-sunken` (nested panels).
+- Surfaces: `--color-bg` (warm paper), `--color-surface` (cards), `--color-sunken` (darker paper).
 - Text: `--color-text`, `--color-text-muted`, `--color-heading` (navy).
-- Chrome: `--color-chrome` (navy header, footer, navy band, secondary buttons).
-- Accent: `--color-accent` (burgundy) for the primary action, links, and small dots.
-- Tints: `--tint-blush`, `--tint-sky`, `--tint-sage`, `--tint-butter` are pastel versions of
-  burgundy, navy, green and paper. They fill colored blocks (stats, topic tiles, closing
-  block, marquee, stickers). Text on a tint is always `--color-heading`. Do not add new hues.
+- Chrome: `--color-chrome` (navy header, footer, navy band, navy blocks).
+- Accent: `--color-accent` (burgundy) for the primary action, links, accent words, bubble bullets and burgundy blocks. `--color-accent-soft` is the same burgundy lightened for use on navy.
 - Status: `--color-success`, `--color-warning-*`, `--color-danger`. Only for status.
+- Do not add other hues, pastels or gradients.
 
 ## Components
 
-- Radius: `--radius` (12px) for cards, inputs and accordion items; `--radius-lg` (24px) for big
-  colored blocks; `--radius-pill` for buttons, chips, tags and stickers.
-- Cards are flat: 1px `--color-border`, no shadow. Colored tiles may lift 2px on hover.
+- Radius: `--radius` (12px) for cards, inputs and accordion items; `--radius-lg` (24px) for the org list card; `--radius-pill` for buttons, chips and tags.
+- Speech-bubble shape, taken from the logo: `--shape-bubble` (three round corners, bottom-left tucked in) for big blocks, `--shape-bubble-right` for its mirror, and `--shape-bubble-sm` for bullets, step numbers and arrow buttons.
+- Block fills: `.fill-navy`, `.fill-burgundy`, `.fill-paper` (white with a navy outline) and `.fill-sunken`. Alternate them so neighbours differ.
+- Cards are flat: no shadow. Topic tiles may lift 2px on hover.
 - Only floating layers (speech settings popover, phone bottom nav) get `--shadow-overlay`.
-- Buttons are pills: `.btn-burgundy` (primary), `.btn-midnight` (secondary), `.btn-outline`
-  (tertiary, navy outline with a small burgundy dot). Height 48px.
-- Eyebrows are mono uppercase stickers on `--tint-sky`.
+- Buttons are pills: `.btn-burgundy` (primary), `.btn-midnight` (secondary), `.btn-outline` (tertiary, navy outline). Height 48px.
 
 ## Motion and loading
 
@@ -88,17 +85,15 @@ Semantic tokens only. Dark mode redefines the same tokens under `.dark`.
 
 ## Page patterns
 
-- **Grid paper**: page heroes (`.hero`, `.topic-page-hero`) sit on a faint 32px grid.
 - **Split section** (`.split`): heading block on the left, content on the right. Stacks below 1080px.
-- **Impact numbers** (`.stats`): four tinted blocks (blush, sky, sage, butter) with big bold figures. Only use real figures from the project (sources in `data/rights_sources.csv`, organizations on the Resources page).
-- **Marquee** (`.marquee`): a sage strip under the home hero listing the topics and the six languages. It is `aria-hidden` because it repeats content, pauses on hover, and stands still under `prefers-reduced-motion`.
-- **Topic tiles** (`.topic-tiles`, `.topic-tile`): 2x2 colored cards with a round arrow button.
-- **Principles band** (`.section-midnight` with `.principles`): navy band with rounded raised cards and numbered stickers.
-- **Org list** (`.row-list`): ruled rows inside one rounded white card, each with a burgundy dot.
-- **Accordion** (`.accordion`, native `<details>`): separate rounded cards; the open one gets a navy border. The first item starts open.
-- **Numbered steps** (`.step-list`): ruled rows with the number in a tinted circle.
-- **Closing block** (`.close-inner`): centered butter block.
-- No photos, testimonials, emoji or stickers that are not real content.
+- **Impact numbers** (`.stats`): four speech bubbles (navy, burgundy, outlined paper, sunken paper) with big bold figures. Only use real figures from the project (sources in `data/rights_sources.csv`, organizations on the Resources page).
+- **Topic tiles** (`.topic-tiles`, `.topic-tile`): 2x2 speech bubbles in a checkerboard of fills, each with a bubble-shaped arrow.
+- **Principles band** (`.section-midnight` with `.principles`): navy band with raised bubbles that alternate direction; numbers sit in small burgundy bubbles.
+- **Org list** (`.row-list`): ruled rows inside one rounded white card, each led by a tiny bubble.
+- **Accordion** (`.accordion`, native `<details>`): separate rounded cards; the open one turns into a bubble with a navy outline and a burgundy toggle. The first item starts open.
+- **Numbered steps** (`.step-list`): ruled rows with the number in a small burgundy bubble.
+- **Closing block** (`.close-inner`): one centered outlined paper bubble.
+- No photos, testimonials, emoji, tickers or decorations borrowed from other sites.
 
 ## QA before merging UI changes
 

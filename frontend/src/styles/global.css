@@ -37,8 +37,6 @@
   /* Type: one heading face, one body face. */
   --font-heading: 'Fraunces Variable', 'Fraunces', Georgia, serif;
   --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  /* Small uppercase labels only (eyebrows, stickers, marquee). System mono, no download. */
-  --font-label: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 
   /* Type ramp (size / line height). Body copy is 18px: generous for the
      older readers this site serves, without the 22px sprawl. */
@@ -89,23 +87,19 @@
 
   --color-focus: #B8451F;
   --color-highlight: rgba(47, 85, 48, 0.08);
-
-  /* Tints: pastel versions of the palette for card blocks, stickers and
-     the highlighter behind accent words. Text on a tint is always
-     --color-heading (navy), which clears 4.5:1 on all four. */
-  --tint-blush: #F6D6DC;   /* burgundy */
-  --tint-sky: #D6E2F1;     /* navy */
-  --tint-sage: #D9E8D2;    /* green */
-  --tint-butter: #F5E6BC;  /* warm paper */
-  --color-mark: #F3C4CD;   /* highlighter behind accent words */
-  --grid-line: rgba(21, 35, 62, 0.07);
+  --color-accent-soft: #EBA3AE;     /* burgundy, lightened for use on navy */
   --skeleton-base: #E9E1D4;
   --skeleton-shine: #F4EEE4;
 
   /* Shape and elevation */
   --radius: 12px;         /* cards, inputs, panels */
   --radius-lg: 24px;      /* big colored blocks */
-  --radius-pill: 999px;   /* buttons, chips, stickers */
+  --radius-pill: 999px;   /* buttons, chips, tags */
+  /* Speech bubble, from the logo: three round corners, one tucked in. */
+  --shape-bubble: 1.5rem 1.5rem 1.5rem 0.25rem;
+  --shape-bubble-right: 1.5rem 1.5rem 0.25rem 1.5rem;
+  --shape-bubble-sm: 50% 50% 50% 0.125rem;
+  --shape-bubble-sm-right: 50% 50% 0.125rem 50%;
   --border-width: 1px;
   --shadow-overlay: 0 8px 24px rgba(21, 35, 62, 0.16);
 
@@ -166,12 +160,6 @@
 
   --color-focus: #F0A47F;
   --color-highlight: rgba(143, 203, 132, 0.08);
-  --tint-blush: #3B2231;
-  --tint-sky: #1D2C47;
-  --tint-sage: #1F3328;
-  --tint-butter: #362F1F;
-  --color-mark: #6A2A3A;
-  --grid-line: rgba(236, 230, 219, 0.05);
   --skeleton-base: #1E2A41;
   --skeleton-shine: #26344F;
   --shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.4);
@@ -212,16 +200,15 @@ h1 { font-size: var(--text-h1); line-height: var(--leading-h1); }
 h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
 h3 { font-size: var(--text-h3); line-height: var(--leading-h3); }
 h4 { font-size: var(--text-h4); line-height: var(--leading-h4); }
-/* Accent words (*word* in translation strings, rendered by emph()) get a
-   highlighter block behind them instead of italics. */
+/* Accent words (*word* in translation strings, rendered by emph()) are
+   burgundy with a thick underline. */
 h1 em, h2 em, h3 em, .serif em {
   font-style: normal; font-weight: inherit;
-  background: var(--color-mark); color: var(--color-heading);
-  padding: 0 0.12em; border-radius: 0.18em;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  color: var(--color-accent-text);
+  text-decoration: underline; text-decoration-thickness: 0.08em; text-underline-offset: 0.14em;
+  text-decoration-skip-ink: auto;
 }
-.section-midnight h2 em { color: #15233E; background: var(--tint-blush); }
-.dark .section-midnight h2 em { color: var(--color-heading); background: var(--color-mark); }
+.section-midnight h2 em { color: var(--color-accent-soft); }
 p { margin: 0; }
 strong, b { font-weight: var(--weight-semibold); }
 img, svg { display: block; max-width: 100%; }
@@ -1235,33 +1222,29 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
 .is-reading-section { background-color: var(--color-highlight); box-shadow: inset 3px 0 0 var(--color-success); }
 .section-midnight.is-reading-section { background-color: var(--color-chrome-raised); }
 
-/* ---------- 6b. Playful layer ----------
-   Rounded tinted blocks, highlighter accents, mono sticker labels, pill
-   buttons and a grid-paper hero. Built only from palette tints, so the
-   page stays calm enough to read while feeling friendlier. */
+/* ---------- 6b. Speech-bubble layer ----------
+   The playful part of the look comes from the site's own logo, a speech
+   bubble: big blocks are bubbles (three round corners and one tucked-in
+   corner), small bullets are tiny bubbles, and blocks alternate between
+   navy, burgundy and paper. No colors outside the palette. */
 
-/* Grid paper behind page heroes. */
-.hero, .topic-page-hero {
-  background-color: var(--color-bg);
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 2rem 2rem;
-  background-position: -1px -1px;
+/* Tiny bubble bullet used by eyebrows and lists. */
+.eyebrow::before, .tc-eyebrow::before, .row-item::before {
+  content: ""; flex: none; display: inline-block;
+  width: 0.625rem; height: 0.625rem;
+  border-radius: var(--shape-bubble-sm);
+  background: var(--color-accent);
 }
 
-/* Eyebrows become small mono stickers. */
+/* Eyebrows: burgundy uppercase labels led by a tiny bubble. */
 .eyebrow, .tc-eyebrow {
-  display: inline-block; width: fit-content;
-  padding: var(--space-1) var(--space-3);
-  background: var(--tint-sky); color: var(--color-heading);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-label); font-weight: var(--weight-medium);
-  letter-spacing: 0.08em;
+  display: flex; align-items: center; gap: var(--space-2);
+  color: var(--color-accent-text); font-weight: var(--weight-semibold);
 }
-.section-midnight .eyebrow { background: var(--color-chrome-raised); color: var(--color-chrome-text); }
+.section-midnight .eyebrow { color: var(--color-accent-soft); }
+.section-midnight .eyebrow::before { background: var(--color-accent-soft); }
 
-/* Pills: buttons, chips and small controls. Multi-line options keep --radius. */
+/* Pills: buttons, chips, tags and small controls. Multi-line options keep --radius. */
 .btn, .nav-links a, .nav-utils a.cta, .lang-strip button, .back-btn, .speech-settings-btn,
 .section-speak, .read-aloud-btn, .findhelp-area-btn, .feedback-btn, .share-btn, .quick-nav a,
 .findhelp-call, .findhelp-visit, .footer-contact a, .badge, .topic-pill, .res-card-tag,
@@ -1269,46 +1252,29 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
 .source-web-tag, .bring-chip, .big-text-btn, .contrast-btn {
   border-radius: var(--radius-pill);
 }
-.btn { font-weight: var(--weight-semibold); }
-/* Outlined buttons carry a small burgundy dot, like a status light. */
 .btn-outline { border-width: 1.5px; border-color: var(--color-heading); background: var(--color-surface); }
-.btn-outline::before, .btn-bone::before {
-  content: ""; flex: none;
-  width: 0.5rem; height: 0.5rem; border-radius: 50%;
-  background: var(--color-accent);
-}
 
-/* Impact numbers: four tinted blocks with big bold figures. */
+/* Bubble blocks share one shape and one set of fills. */
+.stat-item, .stat-item + .stat-item, .topic-tile, .principle, .close-inner {
+  border-radius: var(--shape-bubble);
+}
+.fill-navy { background: var(--color-chrome); color: var(--color-chrome-text); }
+.fill-burgundy { background: var(--color-accent); color: var(--color-on-accent); }
+.fill-paper { background: var(--color-surface); color: var(--color-heading); border: 1.5px solid var(--color-heading); }
+.fill-sunken { background: var(--color-sunken); color: var(--color-heading); border: 1.5px solid var(--color-border); }
+.dark .fill-navy { background: var(--color-chrome-raised); }
+
+/* Impact numbers: four bubbles in alternating fills. */
 .stats { gap: var(--space-4); border-top: 0; }
-.stat-item, .stat-item + .stat-item {
-  padding: var(--space-6);
-  border: 0; border-radius: var(--radius-lg);
-  background: var(--tint-blush);
-}
-.stat-item:nth-child(2) { background: var(--tint-sky); }
-.stat-item:nth-child(3) { background: var(--tint-sage); }
-.stat-item:nth-child(4) { background: var(--tint-butter); }
-.stat-text { color: var(--color-heading); }
+.stat-item, .stat-item + .stat-item { padding: var(--space-6); border-left: 0; }
+.stat-item:nth-child(1) { background: var(--color-chrome); color: var(--color-chrome-text); }
+.stat-item:nth-child(2) { background: var(--color-accent); color: var(--color-on-accent); }
+.stat-item:nth-child(3) { background: var(--color-surface); color: var(--color-heading); border: 1.5px solid var(--color-heading); }
+.stat-item:nth-child(4) { background: var(--color-sunken); color: var(--color-heading); border: 1.5px solid var(--color-border-strong); }
+.dark .stat-item:nth-child(1) { background: var(--color-chrome-raised); }
+.stat-item .stat-value, .stat-item .stat-text { color: inherit; }
 
-/* Marquee strip under the hero. Decorative (aria-hidden); it stops for
-   reduced motion and pauses on hover. */
-.marquee {
-  overflow: hidden;
-  background: var(--tint-sage); color: var(--color-heading);
-  border-top: var(--border-width) solid var(--color-heading);
-  border-bottom: var(--border-width) solid var(--color-heading);
-  padding: var(--space-3) 0;
-  font-family: var(--font-label); font-size: var(--text-xs); line-height: 1.2;
-  letter-spacing: 0.08em; text-transform: uppercase;
-}
-.marquee-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-.marquee-group { display: flex; flex: none; }
-.marquee-item { display: inline-flex; align-items: center; white-space: nowrap; padding: 0 var(--space-4); }
-.marquee-item::after { content: "\2731"; margin-left: var(--space-8); color: var(--color-accent-text); }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-/* Topic tiles: colored cards, 2x2 beside the heading. */
+/* Topic tiles: 2x2 bubbles beside the heading. */
 .topic-tiles {
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4);
   margin: 0; padding: 0; list-style: none;
@@ -1317,46 +1283,39 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
   display: flex; flex-direction: column; gap: var(--space-2);
   height: 100%; min-height: 13rem;
   padding: var(--space-6);
-  border-radius: var(--radius-lg);
-  border: var(--border-width) solid transparent;
-  color: var(--color-heading); text-decoration: none; font-weight: var(--weight-regular);
-  transition: border-color var(--duration) var(--ease), transform var(--duration) var(--ease);
+  text-decoration: none; font-weight: var(--weight-regular);
+  transition: transform var(--duration) var(--ease);
 }
-.tile-blush { background: var(--tint-blush); }
-.tile-sky { background: var(--tint-sky); }
-.tile-sage { background: var(--tint-sage); }
-.tile-butter { background: var(--tint-butter); }
+.topic-tile:hover { transform: translateY(-2px); color: inherit; }
+.topic-tile.fill-navy:hover, .topic-tile.fill-navy { color: var(--color-chrome-text); }
+.topic-tile.fill-burgundy:hover, .topic-tile.fill-burgundy { color: var(--color-on-accent); }
+.topic-tile.fill-paper:hover, .topic-tile.fill-sunken:hover { color: var(--color-heading); }
 .topic-tile-title {
   font-family: var(--font-heading); font-variation-settings: 'SOFT' 100, 'WONK' 1;
   font-weight: var(--weight-bold); font-size: var(--text-h3); line-height: var(--leading-h3);
 }
-.topic-tile-desc { font-size: var(--text-sm); line-height: var(--leading-sm); color: var(--color-heading); }
+.topic-tile-desc { font-size: var(--text-sm); line-height: var(--leading-sm); }
 .topic-tile-go {
-  margin-top: auto; align-self: flex-start;
+  margin-top: auto; align-self: flex-end;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 2.5rem; height: 2.5rem; margin-block-start: auto;
-  border-radius: var(--radius-pill);
-  background: var(--color-surface); color: var(--color-heading);
-  border: 1.5px solid var(--color-heading);
-  transition: background-color var(--duration) var(--ease), color var(--duration) var(--ease);
+  width: 2.5rem; height: 2.5rem;
+  border-radius: var(--shape-bubble-sm-right);
+  border: 1.5px solid currentColor;
+  transition: transform var(--duration) var(--ease);
 }
-.topic-tile:hover { border-color: var(--color-heading); transform: translateY(-2px); color: var(--color-heading); }
-.topic-tile:hover .topic-tile-go { background: var(--color-heading); color: var(--color-bg); }
+.topic-tile:hover .topic-tile-go { transform: translateX(3px); }
 
-/* Principles: rounded cards on the navy band, numbers as stickers. */
+/* Principles: raised bubbles on the navy band, numbers in burgundy bubbles. */
 .principles { gap: var(--space-4); }
-.principle {
-  padding: var(--space-6);
-  border-top: 0; border-radius: var(--radius-lg);
-  background: var(--color-chrome-raised);
-}
+.principle { padding: var(--space-6); border-top: 0; background: var(--color-chrome-raised); }
+.principle:nth-child(even) { border-radius: var(--shape-bubble-right); }
 .principle-num {
-  display: inline-block; padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-pill);
-  background: var(--tint-blush); color: #15233E;
-  font-family: var(--font-label); font-weight: var(--weight-semibold);
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem;
+  border-radius: var(--shape-bubble-sm);
+  background: var(--color-accent); color: var(--color-on-accent);
+  font-weight: var(--weight-semibold); letter-spacing: 0;
 }
-.dark .principle-num { color: var(--color-heading); }
 .principle-title { font-weight: var(--weight-semibold); }
 
 /* Org list: one rounded card holding the ruled rows. */
@@ -1369,21 +1328,17 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
 .row-list > li:last-child { border-bottom: 0; }
 .row-list > li { border-bottom-color: var(--color-border); }
 .row-item { display: flex; align-items: center; gap: var(--space-3); }
-.row-item::before {
-  content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-radius: 50%;
-  background: var(--color-accent);
-}
 
-/* Closing call to action: a butter-colored block. */
+/* Closing call to action: one big paper bubble. */
 .close-inner {
   margin: 0 auto; padding: var(--space-12);
-  background: var(--tint-butter);
-  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-heading);
   text-align: center;
   display: flex; flex-direction: column; align-items: center;
 }
+.close-inner .eyebrow { justify-content: center; }
 .close-inner .section-head { justify-content: center; }
-.close-inner .close-body { color: var(--color-heading); }
 
 /* FAQ accordion: separate rounded cards instead of ruled rows. */
 .accordion { border-top: 0; display: grid; gap: var(--space-3); }
@@ -1393,21 +1348,19 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
   background: var(--color-surface);
   padding: 0 var(--space-6);
 }
-.accordion-item[open] { border-color: var(--color-heading); }
+.accordion-item[open] { border-color: var(--color-heading); border-radius: var(--shape-bubble); }
 .accordion-icon { border-radius: var(--radius-pill); border-color: var(--color-heading); }
-.accordion-item[open] .accordion-icon { background: var(--tint-blush); }
+.accordion-item[open] .accordion-icon { background: var(--color-accent); border-color: var(--color-accent); }
+.accordion-item[open] .accordion-icon::before, .accordion-item[open] .accordion-icon::after { background: var(--color-on-accent); }
 .accordion-title { font-weight: var(--weight-semibold); }
 
-/* Numbered steps: number in a tinted circle. */
+/* Numbered steps: number in a small burgundy bubble. */
 .step-list li::before {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  background: var(--tint-blush); color: var(--color-heading);
+  width: 2.5rem; height: 2.5rem; border-radius: var(--shape-bubble-sm);
+  background: var(--color-accent); color: var(--color-on-accent);
   font-size: var(--text-sm); line-height: 1;
 }
-.step-list li:nth-child(4n+2)::before { background: var(--tint-sky); }
-.step-list li:nth-child(4n+3)::before { background: var(--tint-sage); }
-.step-list li:nth-child(4n+4)::before { background: var(--tint-butter); }
 .step-list li strong { font-weight: var(--weight-semibold); }
 
 /* ---------- 8. Responsive ---------- */
@@ -1498,10 +1451,6 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
     scroll-behavior: auto !important;
   }
   .skeleton { animation: none; }
-  /* The marquee holds still and shows one copy of its items. */
-  .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; }
-  .marquee-group + .marquee-group { display: none; }
-  .marquee-group { flex-wrap: wrap; }
 }
 
 /* ---------- Print: just the content ---------- */
