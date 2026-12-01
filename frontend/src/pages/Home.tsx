@@ -5,22 +5,24 @@ import { LanguageStrip } from '../components/LanguageStrip'
 import { SiteHeader } from '../components/SiteHeader'
 import { SiteFooter } from '../components/SiteFooter'
 import { FindHelpNearMe } from '../components/FindHelpNearMe'
-import { Icon, type IconName } from '../lib/icons'
 import { useLanguage } from '../lib/translations'
 import { ReadAloud } from '../components/ReadAloud'
+import { emph } from '../lib/emph'
 
-const TRUST: { icon: IconName; key: string }[] = [
-  { icon: 'book', key: 'home.trust.law' },
-  { icon: 'language', key: 'home.trust.lang' },
-  { icon: 'check', key: 'home.trust.free' },
-  { icon: 'calendar', key: 'home.trust.fresh' },
+const TOPICS: { to: string; key: string }[] = [
+  { to: '/housing', key: 'housing' },
+  { to: '/money', key: 'money' },
+  { to: '/repairs', key: 'repairs' },
+  { to: '/benefits', key: 'benefits' },
 ]
 
-const TOPICS: { to: string; icon: IconName; key: string }[] = [
-  { to: '/housing', icon: 'home', key: 'housing' },
-  { to: '/money', icon: 'money', key: 'money' },
-  { to: '/repairs', icon: 'wrench', key: 'repairs' },
-  { to: '/benefits', icon: 'benefits', key: 'benefits' },
+// Figures come from the project itself: data/rights_sources.csv (130+ tracked
+// sources) and the Resources page directory (44 organizations).
+const STATS: { value: string; valueKey?: string; key: string }[] = [
+  { value: '130+', key: 'home.stats.sources' },
+  { value: '44', key: 'home.stats.orgs' },
+  { value: '', valueKey: 'home.stats.dailyValue', key: 'home.stats.daily' },
+  { value: '', valueKey: 'home.stats.costValue', key: 'home.stats.cost' },
 ]
 
 const ORGS = [
@@ -51,13 +53,13 @@ export default function Home() {
 
       <main id="main">
 
-        {/* Hero: what the site is, plus what you can count on */}
+        {/* Hero: headline, lead, actions, then the numbers behind the site */}
         <section className="hero" aria-labelledby="hero-title" data-readable>
           <div className="hero-inner">
             <div className="hero-copy">
               <p className="eyebrow">{t('home.eyebrow.forIL')}</p>
               <div className="section-head">
-                <h1 id="hero-title" className="hero-title">{t('home.hero.title')}</h1>
+                <h1 id="hero-title" className="hero-title">{emph(t('home.hero.title'))}</h1>
                 <ReadAloud id="home-hero" />
               </div>
               <p className="hero-sub">{t('home.hero.sub')}</p>
@@ -69,37 +71,36 @@ export default function Home() {
               </div>
             </div>
 
-            <aside className="trust-panel" aria-labelledby="trust-title">
-              <p id="trust-title" className="eyebrow">{t('home.trust.eyebrow')}</p>
-              <ul className="trust-grid">
-                {TRUST.map(({ icon, key }) => (
-                  <li key={key} className="trust-item">
-                    <span className="trust-icon-wrap" aria-hidden="true"><Icon name={icon} size={24} /></span>
-                    <p>{t(key)}</p>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <ul className="stats">
+              {STATS.map(({ value, valueKey, key }) => (
+                <li key={key} className="stat-item">
+                  <p className="stat-value">{valueKey ? t(valueKey) : value}</p>
+                  <p className="stat-text">{t(key)}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* Topic directory */}
-        <section className="section section-cream" id="topics" aria-labelledby="topics-title" data-readable>
-          <div className="section-inner">
-            <p className="eyebrow">{t('home.topics.eyebrow')}</p>
-            <div className="section-head">
-              <h2 id="topics-title" className="section-title">{t('home.topics.title')}</h2>
-              <ReadAloud id="home-topics" />
+        {/* Topic directory: ruled rows with arrows */}
+        <section className="section section-paper" id="topics" aria-labelledby="topics-title" data-readable>
+          <div className="section-inner split">
+            <div className="split-head">
+              <p className="eyebrow">{t('home.topics.eyebrow')}</p>
+              <div className="section-head">
+                <h2 id="topics-title" className="section-title">{emph(t('home.topics.title'))}</h2>
+                <ReadAloud id="home-topics" />
+              </div>
+              <p className="section-sub">{t('home.topics.sub')}</p>
             </div>
 
-            <ul className="topic-grid">
-              {TOPICS.map(({ to, icon, key }) => (
+            <ul className="row-list">
+              {TOPICS.map(({ to, key }) => (
                 <li key={to}>
-                  <Link to={to} className="topic-card">
-                    <span className="topic-chip" aria-hidden="true"><Icon name={icon} size={24} /></span>
-                    <h3 className="topic-title">{t(`home.topic.${key}.title`)}</h3>
-                    <p className="topic-desc">{t(`home.topic.${key}.desc`)}</p>
-                    <p className="topic-cta" aria-hidden="true">{t('home.topics.readMore')}</p>
+                  <Link to={to} className="row-link">
+                    <span className="row-title">{t(`home.topic.${key}.title`)}</span>
+                    <span className="row-desc">{t(`home.topic.${key}.desc`)}</span>
+                    <span className="row-arrow" aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
@@ -107,22 +108,25 @@ export default function Home() {
           </div>
         </section>
 
-        {/* How it works */}
-        <section className="section section-bone" id="how-it-works" aria-labelledby="how-title" data-readable>
-          <div className="section-inner">
-            <p className="eyebrow">{t('home.how.eyebrow')}</p>
-            <div className="section-head">
-              <h2 id="how-title" className="section-title">{t('home.how.title')}</h2>
-              <ReadAloud id="home-how" />
+        {/* How it works: navy principles band */}
+        <section className="section section-midnight" id="how-it-works" aria-labelledby="how-title" data-readable>
+          <div className="section-inner split">
+            <div className="split-head">
+              <p className="eyebrow">{t('home.how.eyebrow')}</p>
+              <div className="section-head">
+                <h2 id="how-title" className="section-title">{emph(t('home.how.title'))}</h2>
+                <ReadAloud id="home-how" dark />
+              </div>
+              <p className="section-sub">{t('home.how.sub')}</p>
+              <Link to="/chat" className="btn btn-bone">{t('home.how.cta')}</Link>
             </div>
-            <p className="section-sub">{t('home.how.sub')}</p>
 
-            <ol className="steps-grid">
+            <ol className="principles">
               {[1, 2, 3, 4].map((n) => (
-                <li key={n} className="step-card">
-                  <span className="step-number" aria-hidden="true">{n}</span>
-                  <h3 className="step-title">{t(`home.how.s${n}.title`)}</h3>
-                  <p className="step-desc">{t(`home.how.s${n}.desc`)}</p>
+                <li key={n} className="principle">
+                  <span className="principle-num" aria-hidden="true">0{n}</span>
+                  <h3 className="principle-title">{t(`home.how.s${n}.title`)}</h3>
+                  <p className="principle-desc">{t(`home.how.s${n}.desc`)}</p>
                 </li>
               ))}
             </ol>
@@ -133,33 +137,36 @@ export default function Home() {
         <FindHelpNearMe />
 
         {/* Real organizations */}
-        <section className="section section-cream real-help" aria-labelledby="orgs-title" data-readable>
-          <div className="section-inner">
-            <p className="eyebrow">{t('home.orgs.eyebrow')}</p>
-            <div className="section-head">
-              <h2 id="orgs-title" className="section-title">{t('home.orgs.title')}</h2>
-              <ReadAloud id="home-orgs" />
+        <section className="section section-paper real-help" aria-labelledby="orgs-title" data-readable>
+          <div className="section-inner split">
+            <div className="split-head">
+              <p className="eyebrow">{t('home.orgs.eyebrow')}</p>
+              <div className="section-head">
+                <h2 id="orgs-title" className="section-title">{emph(t('home.orgs.title'))}</h2>
+                <ReadAloud id="home-orgs" />
+              </div>
+              <p className="section-sub">{t('home.orgs.sub')}</p>
+              <Link to="/resources" className="btn btn-midnight">{t('home.orgs.cta')}</Link>
             </div>
-            <p className="section-sub">{t('home.orgs.sub')}</p>
 
-            <ul className="org-list">
-              {ORGS.map((name) => <li key={name} className="org-item">{name}</li>)}
+            <ul className="row-list">
+              {ORGS.map((name) => <li key={name} className="row-item">{name}</li>)}
             </ul>
-            <Link to="/resources" className="btn btn-midnight">{t('home.orgs.cta')}</Link>
           </div>
         </section>
 
-        {/* Closing band */}
-        <section className="section section-close" aria-labelledby="close-title" data-readable>
-          <div className="section-inner close-inner">
-            <div>
+        {/* Closing call to action */}
+        <section className="section section-bone" aria-labelledby="close-title" data-readable>
+          <div className="section-inner">
+            <div className="close-inner">
+              <p className="eyebrow">{t('home.eyebrow.forIL')}</p>
               <div className="section-head">
-                <h2 id="close-title" className="section-title">{t('home.close.title')}</h2>
+                <h2 id="close-title" className="section-title">{emph(t('home.close.title'))}</h2>
                 <ReadAloud id="home-close" />
               </div>
               <p className="close-body">{t('home.close.body')}</p>
+              <Link to="/chat" className="btn btn-burgundy">{t('nav.askQuestion')}</Link>
             </div>
-            <Link to="/chat" className="btn btn-burgundy">{t('nav.askQuestion')}</Link>
           </div>
         </section>
 

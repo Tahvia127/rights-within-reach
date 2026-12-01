@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { emph } from '../lib/emph'
 import { useLanguage } from '../lib/translations'
 import { ReadAloud } from './ReadAloud'
 import { findOrgs, OrgCard } from '../lib/api'
@@ -95,7 +96,7 @@ export function FindHelpNearMe() {
       <div className="section-inner">
         <p className="eyebrow">{t('findhelp.eyebrow')}</p>
         <div className="section-head">
-          <h2 id="find-help" className="section-title">{t('findhelp.title')}</h2>
+          <h2 id="find-help" className="section-title">{emph(t('findhelp.title'))}</h2>
           <ReadAloud id="findhelp" />
         </div>
         <p className="section-sub">{t('findhelp.sub')}</p>

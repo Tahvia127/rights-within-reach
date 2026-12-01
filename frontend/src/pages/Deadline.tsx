@@ -4,7 +4,6 @@ import { SkipLink } from '../components/SkipLink'
 import { LanguageStrip } from '../components/LanguageStrip'
 import { SiteHeader } from '../components/SiteHeader'
 import { SiteFooter } from '../components/SiteFooter'
-import { Icon } from '../lib/icons'
 import { ReadAloud } from '../components/ReadAloud'
 import { useLanguage, Language } from '../lib/translations'
 
@@ -19,10 +18,15 @@ export default function Deadline() {
   const [bizOnly, setBizOnly] = useState(false)
   const [result, setResult] = useState<string | null>(null)
 
+  const [invalid, setInvalid] = useState(false)
+
   const calculate = () => {
-    const n = parseInt(days, 10)
+    const n = Number(days)
     const d = new Date(`${start}T00:00:00`)
-    if (!start || isNaN(n) || isNaN(d.getTime())) { setResult(null); return }
+    // Whole numbers from 1 to 3650 (ten years) only.
+    if (!Number.isInteger(n) || n < 1 || n > 3650) { setInvalid(true); setResult(null); return }
+    setInvalid(false)
+    if (!start || isNaN(d.getTime())) { setResult(null); return }
     if (bizOnly) {
       let added = 0
       while (added < n) {
@@ -49,11 +53,8 @@ export default function Deadline() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">{t('nav.home')}</Link> · {t('deadline.crumb')}
           </nav>
-          <div className="topic-hero-icon-wrap" aria-hidden="true">
-            <Icon name="calendar" size={36} />
-          </div>
           <div className="section-head">
-            <h1 className="serif topic-page-title">{t('deadline.title')}</h1>
+            <h1 className="topic-page-title">{t('deadline.title')}</h1>
             <ReadAloud id="deadline" />
           </div>
           <p className="topic-page-sub">{t('deadline.sub')}</p>
@@ -69,8 +70,10 @@ export default function Deadline() {
             </div>
             <div className="deadline-field">
               <label htmlFor="dl-days">{t('deadline.days')}</label>
-              <input id="dl-days" type="number" min="1" inputMode="numeric" value={days}
-                     onChange={(e) => setDays(e.target.value)} placeholder="30" />
+              <input id="dl-days" type="number" min="1" max="3650" step="1" inputMode="numeric" value={days}
+                     onChange={(e) => { setDays(e.target.value); setInvalid(false) }} placeholder="30"
+                     aria-invalid={invalid} aria-describedby={invalid ? 'dl-days-error' : undefined} />
+              {invalid && <p id="dl-days-error" className="field-error" role="alert">{t('deadline.invalidDays')}</p>}
             </div>
             <label className="deadline-check">
               <input type="checkbox" checked={bizOnly} onChange={(e) => setBizOnly(e.target.checked)} />

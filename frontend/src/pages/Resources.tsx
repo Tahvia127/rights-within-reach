@@ -6,6 +6,7 @@ import { SiteFooter } from '../components/SiteFooter'
 import { Icon, IconName } from '../lib/icons'
 import { ReadAloud } from '../components/ReadAloud'
 import { FindHelpNearMe } from '../components/FindHelpNearMe'
+import { emph } from '../lib/emph'
 import { useLanguage, Language } from '../lib/translations'
 
 interface ResourceCard {
@@ -491,12 +492,9 @@ export default function Resources() {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">{t('nav.home')}</Link> · {t('nav.resources')}
           </nav>
-          <div className="topic-hero-icon-wrap" aria-hidden="true">
-            <Icon name="phone-ringing" size={36} />
-          </div>
           <p className="eyebrow">{t('res.hero.eyebrow')}</p>
           <div className="section-head">
-            <h1 className="serif topic-page-title">{t('res.hero.title')}</h1>
+            <h1 className="topic-page-title">{emph(t('res.hero.title'))}</h1>
             <ReadAloud id="res-hero" />
           </div>
           <p className="topic-page-sub">{t('res.hero.sub')}</p>
@@ -509,7 +507,7 @@ export default function Resources() {
           <div className="section-inner">
             <p className="eyebrow">{t('res.featured.eyebrow')}</p>
             <div className="section-head">
-              <h2 id="start-here" className="serif section-title">{t('res.featured.title')}</h2>
+              <h2 id="start-here" className="section-title">{emph(t('res.featured.title'))}</h2>
               <ReadAloud id="res-start" />
             </div>
             <p className="section-sub">{t('res.featured.sub')}</p>
@@ -543,7 +541,7 @@ export default function Resources() {
           <div className="section-inner">
             <p className="eyebrow">{t('res.today.eyebrow')}</p>
             <div className="section-head">
-              <h2 id="today-list" className="serif section-title">{t('res.today.title')}</h2>
+              <h2 id="today-list" className="section-title">{emph(t('res.today.title'))}</h2>
               <ReadAloud id="res-today" />
             </div>
             <p className="section-sub">{t('res.today.sub')}</p>
@@ -567,7 +565,7 @@ export default function Resources() {
           <div className="section-inner">
             <p className="eyebrow">{t('res.bring.eyebrow')}</p>
             <div className="section-head">
-              <h2 id="bring-list" className="serif section-title">{t('res.bring.title')}</h2>
+              <h2 id="bring-list" className="section-title">{emph(t('res.bring.title'))}</h2>
               <ReadAloud id="res-bring" />
             </div>
             <p className="section-sub">{t('res.bring.sub')}</p>

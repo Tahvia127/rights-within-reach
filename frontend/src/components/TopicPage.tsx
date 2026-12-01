@@ -4,7 +4,8 @@ import { SkipLink } from './SkipLink'
 import { LanguageStrip } from './LanguageStrip'
 import { SiteHeader } from './SiteHeader'
 import { SiteFooter } from './SiteFooter'
-import { Icon, IconName } from '../lib/icons'
+import type { IconName } from '../lib/icons'
+import { emph } from '../lib/emph'
 import { useLanguage } from '../lib/translations'
 import { ReadAloud } from './ReadAloud'
 
@@ -54,7 +55,7 @@ export interface TopicPageProps {
 }
 
 export function TopicPage(props: TopicPageProps) {
-  const { parentLabel, eyebrow, title, sub, iconName, quickNav, summary, faqs, programs, steps, referral } = props
+  const { parentLabel, eyebrow, title, sub, quickNav, summary, faqs, programs, steps, referral } = props
   const { t } = useLanguage()
 
   return (
@@ -69,12 +70,9 @@ export function TopicPage(props: TopicPageProps) {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">{t('nav.home')}</Link> · {parentLabel}
           </nav>
-          <div className="topic-hero-icon-wrap" aria-hidden="true">
-            <Icon name={iconName} size={36} />
-          </div>
           <p className="eyebrow">{eyebrow}</p>
           <div className="section-head">
-            <h1 className="serif topic-page-title">{title}</h1>
+            <h1 className="topic-page-title">{emph(title)}</h1>
             <ReadAloud id="topic-hero" />
           </div>
           <p className="topic-page-sub">{sub}</p>
@@ -95,7 +93,7 @@ export function TopicPage(props: TopicPageProps) {
           <section className="tc-section" id="summary" aria-labelledby="summary-h" data-readable>
             <p className="tc-eyebrow">{t('topic.summaryEyebrow')}</p>
             <div className="section-head">
-              <h2 id="summary-h" className="serif">{t('topic.summaryTitle')}</h2>
+              <h2 id="summary-h" >{emph(t('topic.summaryTitle'))}</h2>
               <ReadAloud id="sec-summary" />
             </div>
             <p>{summary}</p>
@@ -108,13 +106,17 @@ export function TopicPage(props: TopicPageProps) {
           <section className="tc-section" id="questions" aria-labelledby="questions-h" data-readable>
             <p className="tc-eyebrow">{t('topic.faqEyebrow')}</p>
             <div className="section-head">
-              <h2 id="questions-h" className="serif">{t('topic.faqTitle')}</h2>
+              <h2 id="questions-h" >{emph(t('topic.faqTitle'))}</h2>
               <ReadAloud id="sec-questions" />
             </div>
-            <div className="faq-grid">
+            <div className="accordion">
               {faqs.map((faq, i) => (
-                <article key={i} className="faq-item" data-readable>
-                  <h3 className="faq-q">{faq.q}</h3>
+                <details key={i} className="accordion-item" data-readable open={i === 0}>
+                  <summary className="accordion-summary">
+                    <h3 className="accordion-title">{faq.q}</h3>
+                    <span className="accordion-icon" aria-hidden="true" />
+                  </summary>
+                  <div className="accordion-body">
                   <p className="faq-a">{faq.a}</p>
                   <div className="faq-foot">
                     <p className="faq-source">
@@ -127,7 +129,8 @@ export function TopicPage(props: TopicPageProps) {
                     </p>
                     <ReadAloud id={`faq-${i}`} />
                   </div>
-                </article>
+                  </div>
+                </details>
               ))}
             </div>
           </section>
@@ -135,7 +138,7 @@ export function TopicPage(props: TopicPageProps) {
           <section className="tc-section" id="programs" aria-labelledby="programs-h" data-readable>
             <p className="tc-eyebrow">{t('topic.programsEyebrow')}</p>
             <div className="section-head">
-              <h2 id="programs-h" className="serif">{t('topic.programsTitle')}</h2>
+              <h2 id="programs-h" >{emph(t('topic.programsTitle'))}</h2>
               <ReadAloud id="sec-programs" />
             </div>
             <div className="program-grid">
@@ -169,7 +172,7 @@ export function TopicPage(props: TopicPageProps) {
           <section className="tc-section" id="action" aria-labelledby="action-h" data-readable>
             <p className="tc-eyebrow">{t('topic.actionEyebrow')}</p>
             <div className="section-head">
-              <h2 id="action-h" className="serif">{t('topic.actionTitle')}</h2>
+              <h2 id="action-h" >{emph(t('topic.actionTitle'))}</h2>
               <ReadAloud id="sec-action" />
             </div>
             <p>{t('topic.actionIntro')}</p>
@@ -186,7 +189,7 @@ export function TopicPage(props: TopicPageProps) {
           <section className="tc-section" id="help" aria-labelledby="help-h" data-readable>
             <p className="tc-eyebrow">{t('topic.helpEyebrow')}</p>
             <div className="section-head">
-              <h2 id="help-h" className="serif">{t('topic.helpTitle')}</h2>
+              <h2 id="help-h" >{emph(t('topic.helpTitle'))}</h2>
               <ReadAloud id="sec-help" />
             </div>
             <p>{t('topic.helpIntro')}</p>
