@@ -25,15 +25,16 @@ Sections use `--section-y` (96px desktop, 64px phone). Cards use 24px padding
 
 ## Type
 
-The look is editorial: light serif headlines with one italic accent word, small
-spaced uppercase labels, hairline rules, and plenty of space.
+The look is friendly and structured: bold soft serif headlines with one
+highlighted word, a rounded sans for reading, and small mono stickers for labels.
 
-- Headings: Fraunces. Light (350) for h1 and h2, regular (400) for smaller headings.
-- Italic accent: mark one word or phrase in a heading's translation string with
+- Headings: Fraunces with its soft and "wonky" axes on (`'SOFT' 100, 'WONK' 1`). Bold (700) for h1 and h2 and big numbers, semibold (600) for smaller headings.
+- Highlighted accent: mark one word or phrase in a heading's translation string with
   asterisks, for example `'Know your *rights*.'`, and render it with `emph()` from
-  `src/lib/emph.tsx`. Use at most one accent per heading. Languages without a marked
-  word simply render plain.
-- Body: DM Sans, 400 for text and 500 for labels, list titles, and controls.
+  `src/lib/emph.tsx`. It shows as a pink highlighter block (`--color-mark`) behind the word.
+  Use at most one accent per heading. Languages without a marked word simply render plain.
+- Body: Poppins, 400 for text, 500 and 600 for labels and controls.
+- Labels: eyebrows, numbered stickers and the marquee use the system monospace stack (`--font-label`), uppercase, in a tinted pill. No extra font is downloaded.
 
 | Token | Size | Line height | Use |
 |---|---|---|---|
@@ -54,19 +55,22 @@ Semantic tokens only. Dark mode redefines the same tokens under `.dark`.
 
 - Surfaces: `--color-bg` (warm paper), `--color-surface` (cards), `--color-sunken` (nested panels).
 - Text: `--color-text`, `--color-text-muted`, `--color-heading` (navy).
-- Chrome: `--color-chrome` (navy header, footer, secondary buttons).
-- Accent: `--color-accent` (burgundy). Used for the primary action and links. Nothing else.
-- Eyebrows (small uppercase labels) are muted text, not accent colored.
-- Status: `--color-success`, `--color-warning-*`, `--color-danger`. Only for status, never decoration.
+- Chrome: `--color-chrome` (navy header, footer, navy band, secondary buttons).
+- Accent: `--color-accent` (burgundy) for the primary action, links, and small dots.
+- Tints: `--tint-blush`, `--tint-sky`, `--tint-sage`, `--tint-butter` are pastel versions of
+  burgundy, navy, green and paper. They fill colored blocks (stats, topic tiles, closing
+  block, marquee, stickers). Text on a tint is always `--color-heading`. Do not add new hues.
+- Status: `--color-success`, `--color-warning-*`, `--color-danger`. Only for status.
 
 ## Components
 
-- One radius for everything: `--radius` (4px). Only spinners are round.
-- Cards are flat: 1px `--color-border`, no shadow. Linked cards darken their border on hover and never move.
+- Radius: `--radius` (12px) for cards, inputs and accordion items; `--radius-lg` (24px) for big
+  colored blocks; `--radius-pill` for buttons, chips, tags and stickers.
+- Cards are flat: 1px `--color-border`, no shadow. Colored tiles may lift 2px on hover.
 - Only floating layers (speech settings popover, phone bottom nav) get `--shadow-overlay`.
-- Buttons: `.btn` plus one of `.btn-burgundy` (primary), `.btn-midnight` (secondary), `.btn-outline` (tertiary). Height 48px.
-- Chips (selectable options, suggestions) and Listen buttons share the same border, radius, and 40px or 36px height.
-- Icon tiles are one neutral style (sunken background, navy icon). Topics are not color coded.
+- Buttons are pills: `.btn-burgundy` (primary), `.btn-midnight` (secondary), `.btn-outline`
+  (tertiary, navy outline with a small burgundy dot). Height 48px.
+- Eyebrows are mono uppercase stickers on `--tint-sky`.
 
 ## Motion and loading
 
@@ -82,15 +86,19 @@ Semantic tokens only. Dark mode redefines the same tokens under `.dark`.
 - Content is left aligned on a single grid. Long-form text is capped at `--prose` (42rem).
 - Below 768px the header links collapse and the bottom nav takes over.
 
-## Editorial patterns
+## Page patterns
 
-- **Split section** (`.split`): heading block on the left (5 columns), content on the right (7 columns). Stacks below 1080px.
-- **Row list** (`.row-list`, `.row-link`): hairline-ruled rows with a title, a muted description, and a square arrow button. Used for the topic directory and the organization list.
-- **Impact numbers** (`.stats`): four large serif figures on a navy top rule, each with a short label. Only use real figures from the project (sources in `data/rights_sources.csv`, organizations on the Resources page).
-- **Principles band** (`.section-midnight` with `.principles`): navy band, 2x2 grid of numbered items, each with a thin top rule.
-- **Accordion** (`.accordion`, native `<details>`): FAQ questions as ruled rows with a plus/minus marker. The first item starts open.
-- **Numbered steps** (`.step-list`): ruled rows with a light serif `01`, `02` counter instead of filled boxes.
-- Section backgrounds alternate between paper (`--color-bg`), a darker paper band (`.section-paper`), and navy.
+- **Grid paper**: page heroes (`.hero`, `.topic-page-hero`) sit on a faint 32px grid.
+- **Split section** (`.split`): heading block on the left, content on the right. Stacks below 1080px.
+- **Impact numbers** (`.stats`): four tinted blocks (blush, sky, sage, butter) with big bold figures. Only use real figures from the project (sources in `data/rights_sources.csv`, organizations on the Resources page).
+- **Marquee** (`.marquee`): a sage strip under the home hero listing the topics and the six languages. It is `aria-hidden` because it repeats content, pauses on hover, and stands still under `prefers-reduced-motion`.
+- **Topic tiles** (`.topic-tiles`, `.topic-tile`): 2x2 colored cards with a round arrow button.
+- **Principles band** (`.section-midnight` with `.principles`): navy band with rounded raised cards and numbered stickers.
+- **Org list** (`.row-list`): ruled rows inside one rounded white card, each with a burgundy dot.
+- **Accordion** (`.accordion`, native `<details>`): separate rounded cards; the open one gets a navy border. The first item starts open.
+- **Numbered steps** (`.step-list`): ruled rows with the number in a tinted circle.
+- **Closing block** (`.close-inner`): centered butter block.
+- No photos, testimonials, emoji or stickers that are not real content.
 
 ## QA before merging UI changes
 

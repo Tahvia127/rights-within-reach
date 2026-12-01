@@ -9,12 +9,15 @@ import { useLanguage } from '../lib/translations'
 import { ReadAloud } from '../components/ReadAloud'
 import { emph } from '../lib/emph'
 
-const TOPICS: { to: string; key: string }[] = [
-  { to: '/housing', key: 'housing' },
-  { to: '/money', key: 'money' },
-  { to: '/repairs', key: 'repairs' },
-  { to: '/benefits', key: 'benefits' },
+const TOPICS: { to: string; key: string; tint: string }[] = [
+  { to: '/housing', key: 'housing', tint: 'tile-blush' },
+  { to: '/money', key: 'money', tint: 'tile-sky' },
+  { to: '/repairs', key: 'repairs', tint: 'tile-sage' },
+  { to: '/benefits', key: 'benefits', tint: 'tile-butter' },
 ]
+
+// Language names are shown in their own script, so they need no translation.
+const LANGUAGE_NAMES = ['English', 'Español', '中文', 'Tagalog', 'Tiếng Việt', 'Polski']
 
 // Figures come from the project itself: data/rights_sources.csv (130+ tracked
 // sources) and the Resources page directory (44 organizations).
@@ -82,7 +85,21 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Topic directory: ruled rows with arrows */}
+        {/* Decorative strip: the four topics and the six languages. Hidden from
+            screen readers because it repeats content found elsewhere. */}
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((copy) => (
+              <span key={copy} className="marquee-group">
+                {[...TOPICS.map(({ key }) => t(`home.topic.${key}.title`)), ...LANGUAGE_NAMES].map((label) => (
+                  <span key={label} className="marquee-item">{label}</span>
+                ))}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Topic directory: colored tiles */}
         <section className="section section-paper" id="topics" aria-labelledby="topics-title" data-readable>
           <div className="section-inner split">
             <div className="split-head">
@@ -94,13 +111,13 @@ export default function Home() {
               <p className="section-sub">{t('home.topics.sub')}</p>
             </div>
 
-            <ul className="row-list">
-              {TOPICS.map(({ to, key }) => (
+            <ul className="topic-tiles">
+              {TOPICS.map(({ to, key, tint }) => (
                 <li key={to}>
-                  <Link to={to} className="row-link">
-                    <span className="row-title">{t(`home.topic.${key}.title`)}</span>
-                    <span className="row-desc">{t(`home.topic.${key}.desc`)}</span>
-                    <span className="row-arrow" aria-hidden="true">→</span>
+                  <Link to={to} className={`topic-tile ${tint}`}>
+                    <span className="topic-tile-title">{t(`home.topic.${key}.title`)}</span>
+                    <span className="topic-tile-desc">{t(`home.topic.${key}.desc`)}</span>
+                    <span className="topic-tile-go" aria-hidden="true">→</span>
                   </Link>
                 </li>
               ))}
