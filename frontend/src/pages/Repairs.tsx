@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { TopicPage } from '../components/TopicPage'
 import { useLanguage, Language } from '../lib/translations'
 
@@ -252,7 +253,6 @@ export default function Repairs() {
       title={c.title}
       sub={c.sub}
       iconName="wrench"
-      accent="var(--repairs)"
       quickNav={c.quickNav}
       summary={<>{c.summary}</>}
       faqs={c.faqs}
@@ -287,10 +287,10 @@ function ReferralCard({ r }: { r: Referral }) {
         {r.bring.map((item, i) => <li key={i} className="bring-chip">{item}</li>)}
       </ul>
       <div className="referral-buttons">
-        <a href="#" className="btn btn-clover external" target="_blank" rel="noopener noreferrer" style={{ flex: 1, justifyContent: 'center' }}>
+        <a href={`https://${r.website}`} className="btn btn-burgundy external" target="_blank" rel="noopener noreferrer">
           {r.startBtn}
         </a>
-        <a href="/resources" className="btn btn-outline" style={{ justifyContent: 'center' }}>{r.otherBtn}</a>
+        <Link to="/resources" className="btn btn-outline">{r.otherBtn}</Link>
       </div>
     </aside>
   )

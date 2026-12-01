@@ -1,17 +1,46 @@
-import { useNavigate, Link } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import type { MouseEvent } from 'react'
 import { SkipLink } from '../components/SkipLink'
 import { LanguageStrip } from '../components/LanguageStrip'
 import { SiteHeader } from '../components/SiteHeader'
 import { SiteFooter } from '../components/SiteFooter'
-import { Ticker } from '../components/Ticker'
 import { FindHelpNearMe } from '../components/FindHelpNearMe'
-import { Icon } from '../lib/icons'
-import { TopicArt } from '../components/TopicArt'
+import { Icon, type IconName } from '../lib/icons'
 import { useLanguage } from '../lib/translations'
 import { ReadAloud } from '../components/ReadAloud'
 
+const TRUST: { icon: IconName; key: string }[] = [
+  { icon: 'book', key: 'home.trust.law' },
+  { icon: 'language', key: 'home.trust.lang' },
+  { icon: 'check', key: 'home.trust.free' },
+  { icon: 'calendar', key: 'home.trust.fresh' },
+]
+
+const TOPICS: { to: string; icon: IconName; key: string }[] = [
+  { to: '/housing', icon: 'home', key: 'housing' },
+  { to: '/money', icon: 'money', key: 'money' },
+  { to: '/repairs', icon: 'wrench', key: 'repairs' },
+  { to: '/benefits', icon: 'benefits', key: 'benefits' },
+]
+
+const ORGS = [
+  '211 Metro Chicago',
+  'Illinois Legal Aid Online',
+  'Eviction Help Illinois',
+  'Cook County Legal Aid for Housing & Debt',
+  'CARPLS Legal Aid Hotline',
+  'Legal Aid Chicago',
+]
+
+function scrollToTopics(e: MouseEvent<HTMLAnchorElement>) {
+  const el = document.getElementById('topics')
+  if (!el) return
+  e.preventDefault()
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' })
+}
+
 export default function Home() {
-  const navigate = useNavigate()
   const { t } = useLanguage()
 
   return (
@@ -22,159 +51,115 @@ export default function Home() {
 
       <main id="main">
 
-        {/* 1, Hero */}
+        {/* Hero: what the site is, plus what you can count on */}
         <section className="hero" aria-labelledby="hero-title" data-readable>
           <div className="hero-inner">
             <div className="hero-copy">
               <p className="eyebrow">{t('home.eyebrow.forIL')}</p>
               <div className="section-head">
-                <h1 id="hero-title" className="serif hero-title">{t('home.hero.title')}</h1>
+                <h1 id="hero-title" className="hero-title">{t('home.hero.title')}</h1>
                 <ReadAloud id="home-hero" />
               </div>
               <p className="hero-sub">{t('home.hero.sub')}</p>
               <div className="hero-buttons">
-                <button className="btn btn-burgundy" onClick={() => navigate('/chat')}>{t('nav.askQuestion')}</button>
-                <button className="btn btn-outline" onClick={() => document.getElementById('topics')?.scrollIntoView({ behavior: 'smooth' })}>
+                <Link to="/chat" className="btn btn-burgundy">{t('nav.askQuestion')}</Link>
+                <a href="#topics" className="btn btn-outline" onClick={scrollToTopics}>
                   {t('home.hero.browse')}
-                </button>
+                </a>
               </div>
             </div>
+
+            <aside className="trust-panel" aria-labelledby="trust-title">
+              <p id="trust-title" className="eyebrow">{t('home.trust.eyebrow')}</p>
+              <ul className="trust-grid">
+                {TRUST.map(({ icon, key }) => (
+                  <li key={key} className="trust-item">
+                    <span className="trust-icon-wrap" aria-hidden="true"><Icon name={icon} size={24} /></span>
+                    <p>{t(key)}</p>
+                  </li>
+                ))}
+              </ul>
+            </aside>
           </div>
         </section>
 
-        <Ticker />
-
-        {/* 2, Choose what you need (topic directory) */}
+        {/* Topic directory */}
         <section className="section section-cream" id="topics" aria-labelledby="topics-title" data-readable>
           <div className="section-inner">
             <p className="eyebrow">{t('home.topics.eyebrow')}</p>
             <div className="section-head">
-              <h2 id="topics-title" className="serif section-title">{t('home.topics.title')}</h2>
+              <h2 id="topics-title" className="section-title">{t('home.topics.title')}</h2>
               <ReadAloud id="home-topics" />
             </div>
 
-            <div className="topic-grid">
-              <Link to="/housing" className="topic-card" style={{ ['--topic-accent' as string]: 'var(--burgundy)' }}>
-                <span className="badge most-asked">{t('home.topics.mostAsked')}</span>
-                <span className="topic-chip"><TopicArt topic="housing" /></span>
-                <h3 className="serif topic-title">{t('home.topic.housing.title')}</h3>
-                <p className="topic-desc">{t('home.topic.housing.desc')}</p>
-                <p className="topic-cta">{t('home.topics.readMore')}</p>
-              </Link>
-              <Link to="/money" className="topic-card" style={{ ['--topic-accent' as string]: 'var(--clover)' }}>
-                <span className="topic-chip"><TopicArt topic="money" /></span>
-                <h3 className="serif topic-title">{t('home.topic.money.title')}</h3>
-                <p className="topic-desc">{t('home.topic.money.desc')}</p>
-                <p className="topic-cta">{t('home.topics.readMore')}</p>
-              </Link>
-              <Link to="/repairs" className="topic-card" style={{ ['--topic-accent' as string]: 'var(--repairs)' }}>
-                <span className="topic-chip"><TopicArt topic="repairs" /></span>
-                <h3 className="serif topic-title">{t('home.topic.repairs.title')}</h3>
-                <p className="topic-desc">{t('home.topic.repairs.desc')}</p>
-                <p className="topic-cta">{t('home.topics.readMore')}</p>
-              </Link>
-              <Link to="/benefits" className="topic-card" style={{ ['--topic-accent' as string]: '#B8451F' }}>
-                <span className="badge new">{t('home.topics.new')}</span>
-                <span className="topic-chip"><TopicArt topic="benefits" /></span>
-                <h3 className="serif topic-title">{t('home.topic.benefits.title')}</h3>
-                <p className="topic-desc">{t('home.topic.benefits.desc')}</p>
-                <p className="topic-cta">{t('home.topics.readMore')}</p>
-              </Link>
-            </div>
+            <ul className="topic-grid">
+              {TOPICS.map(({ to, icon, key }) => (
+                <li key={to}>
+                  <Link to={to} className="topic-card">
+                    <span className="topic-chip" aria-hidden="true"><Icon name={icon} size={24} /></span>
+                    <h3 className="topic-title">{t(`home.topic.${key}.title`)}</h3>
+                    <p className="topic-desc">{t(`home.topic.${key}.desc`)}</p>
+                    <p className="topic-cta" aria-hidden="true">{t('home.topics.readMore')}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
-        {/* 3, How it works */}
+        {/* How it works */}
         <section className="section section-bone" id="how-it-works" aria-labelledby="how-title" data-readable>
           <div className="section-inner">
             <p className="eyebrow">{t('home.how.eyebrow')}</p>
             <div className="section-head">
-              <h2 id="how-title" className="serif section-title">{t('home.how.title')}</h2>
+              <h2 id="how-title" className="section-title">{t('home.how.title')}</h2>
               <ReadAloud id="home-how" />
             </div>
             <p className="section-sub">{t('home.how.sub')}</p>
 
-            <ol className="steps-grid" style={{ listStyle: 'none', padding: 0 }}>
-              <li className="step-card">
-                <span className="step-number" aria-hidden="true">1</span>
-                <Icon name="chat" size={36} className="step-icon" />
-                <h3 className="serif step-title">{t('home.how.s1.title')}</h3>
-                <p className="step-desc">{t('home.how.s1.desc')}</p>
-              </li>
-              <li className="step-card">
-                <span className="step-number" aria-hidden="true">2</span>
-                <Icon name="book" size={36} className="step-icon" />
-                <h3 className="serif step-title">{t('home.how.s2.title')}</h3>
-                <p className="step-desc">{t('home.how.s2.desc')}</p>
-              </li>
-              <li className="step-card">
-                <span className="step-number" aria-hidden="true">3</span>
-                <Icon name="check" size={36} className="step-icon" />
-                <h3 className="serif step-title">{t('home.how.s3.title')}</h3>
-                <p className="step-desc">{t('home.how.s3.desc')}</p>
-              </li>
-              <li className="step-card">
-                <span className="step-number" aria-hidden="true">4</span>
-                <Icon name="phone-ringing" size={36} className="step-icon" />
-                <h3 className="serif step-title">{t('home.how.s4.title')}</h3>
-                <p className="step-desc">{t('home.how.s4.desc')}</p>
-              </li>
+            <ol className="steps-grid">
+              {[1, 2, 3, 4].map((n) => (
+                <li key={n} className="step-card">
+                  <span className="step-number" aria-hidden="true">{n}</span>
+                  <h3 className="step-title">{t(`home.how.s${n}.title`)}</h3>
+                  <p className="step-desc">{t(`home.how.s${n}.desc`)}</p>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
 
-        {/* 4, Why you can trust this */}
-        <section className="section section-midnight" aria-labelledby="trust-title" data-readable>
-          <div className="section-inner">
-            <p className="eyebrow">{t('home.trust.eyebrow')}</p>
-            <div className="section-head">
-              <h2 id="trust-title" className="serif section-title">{t('home.trust.title')}</h2>
-              <ReadAloud id="home-trust" dark />
-            </div>
-
-            <div className="trust-grid">
-              <div className="trust-item"><Icon name="book" size={30} className="trust-icon" /><p>{t('home.trust.law')}</p></div>
-              <div className="trust-item"><Icon name="language" size={30} className="trust-icon" /><p>{t('home.trust.lang')}</p></div>
-              <div className="trust-item"><Icon name="check" size={30} className="trust-icon" /><p>{t('home.trust.free')}</p></div>
-              <div className="trust-item"><Icon name="calendar" size={30} className="trust-icon" /><p>{t('home.trust.fresh')}</p></div>
-            </div>
-          </div>
-        </section>
-
-        {/* 5, Find help near you */}
+        {/* Find help near you */}
         <FindHelpNearMe />
 
-        {/* 6, Real organizations */}
+        {/* Real organizations */}
         <section className="section section-cream real-help" aria-labelledby="orgs-title" data-readable>
           <div className="section-inner">
             <p className="eyebrow">{t('home.orgs.eyebrow')}</p>
             <div className="section-head">
-              <h2 id="orgs-title" className="serif section-title">{t('home.orgs.title')}</h2>
+              <h2 id="orgs-title" className="section-title">{t('home.orgs.title')}</h2>
               <ReadAloud id="home-orgs" />
             </div>
             <p className="section-sub">{t('home.orgs.sub')}</p>
 
-            <ul className="org-pills">
-              <li>211 Metro Chicago</li>
-              <li>Illinois Legal Aid Online</li>
-              <li>Eviction Help Illinois</li>
-              <li>Cook County Legal Aid for Housing &amp; Debt</li>
-              <li>CARPLS Legal Aid Hotline</li>
-              <li>Legal Aid Chicago</li>
+            <ul className="org-list">
+              {ORGS.map((name) => <li key={name} className="org-item">{name}</li>)}
             </ul>
-            <Link to="/resources" className="btn btn-midnight" style={{ marginTop: '1.6rem' }}>{t('home.orgs.cta')}</Link>
+            <Link to="/resources" className="btn btn-midnight">{t('home.orgs.cta')}</Link>
           </div>
         </section>
 
-        {/* 7, Reassurance close */}
+        {/* Closing band */}
         <section className="section section-close" aria-labelledby="close-title" data-readable>
           <div className="section-inner close-inner">
-            <div className="section-head">
-              <h2 id="close-title" className="serif section-title">{t('home.close.title')}</h2>
-              <ReadAloud id="home-close" dark />
+            <div>
+              <div className="section-head">
+                <h2 id="close-title" className="section-title">{t('home.close.title')}</h2>
+                <ReadAloud id="home-close" />
+              </div>
+              <p className="close-body">{t('home.close.body')}</p>
             </div>
-            <p className="close-body">{t('home.close.body')}</p>
-            <button className="btn btn-bone" onClick={() => navigate('/chat')}>{t('nav.askQuestion')}</button>
+            <Link to="/chat" className="btn btn-burgundy">{t('nav.askQuestion')}</Link>
           </div>
         </section>
 

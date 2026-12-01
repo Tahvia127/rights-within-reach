@@ -58,6 +58,7 @@ export function FindHelpNearMe() {
   const [orgs, setOrgs] = useState<OrgCard[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   const chooseState = (s: string) => {
     setStateCode(s)
@@ -85,7 +86,7 @@ export function FindHelpNearMe() {
       })
       .finally(() => { if (!controller.signal.aborted) setLoading(false) })
     return () => controller.abort()
-  }, [stateCode, topicKey, zip, language])
+  }, [stateCode, topicKey, zip, language, attempt])
 
   const directory = DIRECTORY[stateCode]
 
@@ -94,7 +95,7 @@ export function FindHelpNearMe() {
       <div className="section-inner">
         <p className="eyebrow">{t('findhelp.eyebrow')}</p>
         <div className="section-head">
-          <h2 id="find-help" className="serif section-title">{t('findhelp.title')}</h2>
+          <h2 id="find-help" className="section-title">{t('findhelp.title')}</h2>
           <ReadAloud id="findhelp" />
         </div>
         <p className="section-sub">{t('findhelp.sub')}</p>
@@ -154,23 +155,49 @@ export function FindHelpNearMe() {
             {t('findhelp.results')} · <strong>{t(STATE_LABEL[stateCode])}</strong>
           </p>
 
-          {loading && <p className="findhelp-prompt">{t('findhelp.loading')}</p>}
+          {loading && (
+            <>
+              <p className="sr-only">{t('findhelp.loading')}</p>
+              <div className="findhelp-grid" aria-hidden="true">
+                {[0, 1, 2].map((i) => (
+                  <div key={i} className="findhelp-card skeleton-card">
+                    <span className="skeleton skeleton-title" />
+                    <span className="skeleton skeleton-line" style={{ width: '50%' }} />
+                    <span className="skeleton skeleton-line" style={{ width: '80%' }} />
+                    <span className="skeleton skeleton-btn" />
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
 
-          {!loading && error && <p className="findhelp-prompt">{t('findhelp.error')}</p>}
+          {!loading && error && (
+            <div className="findhelp-error fade-in">
+              <p className="findhelp-prompt">{t('findhelp.error')}</p>
+              <button type="button" className="btn btn-outline" onClick={() => setAttempt((n) => n + 1)}>
+                {t('findhelp.retry')}
+              </button>
+              {directory && (
+                <a href={href(directory.url)} className="external" target="_blank" rel="noopener noreferrer">
+                  {directory.name}
+                </a>
+              )}
+            </div>
+          )}
 
           {!loading && !error && orgs.length === 0 && (
-            <p className="findhelp-prompt">
+            <p className="findhelp-prompt fade-in">
               {t('findhelp.none')}{' '}
               {directory && (
-                <a href={href(directory.url)} target="_blank" rel="noopener noreferrer">
-                  {directory.name} ↗
+                <a href={href(directory.url)} className="external" target="_blank" rel="noopener noreferrer">
+                  {directory.name}
                 </a>
               )}
             </p>
           )}
 
           {!loading && !error && orgs.length > 0 && (
-            <div className="findhelp-grid">
+            <div className="findhelp-grid fade-in">
               {orgs.map((org, i) => {
                 const place = [org.city, org.state].filter(Boolean).join(', ')
                 const tel = org.phone ? org.phone.replace(/[^0-9]/g, '') : ''
@@ -191,8 +218,8 @@ export function FindHelpNearMe() {
                         </a>
                       )}
                       {web && (
-                        <a className="findhelp-visit" href={web} target="_blank" rel="noopener noreferrer">
-                          {t('findhelp.visit')} ↗
+                        <a className="findhelp-visit external" href={web} target="_blank" rel="noopener noreferrer">
+                          {t('findhelp.visit')}
                         </a>
                       )}
                     </div>

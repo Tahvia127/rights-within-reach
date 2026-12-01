@@ -465,15 +465,15 @@ function ResCard({ card }: { card: ResourceCard }) {
 
 // Directory categories, color-coded to tie the 4 core topics to their identity
 // on the home page and topic pages; the rest use brand tones for scannability.
-const RES_CATEGORIES: { id: string; key: string; ra: string; data: ResourceCard[]; accent: string; icon: IconName }[] = [
-  { id: 'housing-orgs', key: 'housing', ra: 'res-housing', data: HOUSING, accent: 'var(--burgundy)', icon: 'home' },
-  { id: 'money-orgs', key: 'money', ra: 'res-money', data: MONEY, accent: 'var(--clover)', icon: 'money' },
-  { id: 'repair-orgs', key: 'repairs', ra: 'res-repair', data: REPAIRS, accent: 'var(--midnight)', icon: 'wrench' },
-  { id: 'benefits-orgs', key: 'benefits', ra: 'res-benefits', data: BENEFITS, accent: '#B8451F', icon: 'benefits' },
-  { id: 'court-orgs', key: 'court', ra: 'res-court', data: COURT, accent: 'var(--midnight)', icon: 'book' },
-  { id: 'safety-orgs', key: 'safety', ra: 'res-safety', data: SAFETY, accent: 'var(--burgundy)', icon: 'support' },
-  { id: 'veteran-orgs', key: 'veterans', ra: 'res-veterans', data: VETERANS, accent: 'var(--clover)', icon: 'user' },
-  { id: 'lgbtq-orgs', key: 'lgbtq', ra: 'res-lgbtq', data: LGBTQ, accent: '#B8451F', icon: 'like' },
+const RES_CATEGORIES: { id: string; key: string; ra: string; data: ResourceCard[]; icon: IconName }[] = [
+  { id: 'housing-orgs', key: 'housing', ra: 'res-housing', data: HOUSING, icon: 'home' },
+  { id: 'money-orgs', key: 'money', ra: 'res-money', data: MONEY, icon: 'money' },
+  { id: 'repair-orgs', key: 'repairs', ra: 'res-repair', data: REPAIRS, icon: 'wrench' },
+  { id: 'benefits-orgs', key: 'benefits', ra: 'res-benefits', data: BENEFITS, icon: 'benefits' },
+  { id: 'court-orgs', key: 'court', ra: 'res-court', data: COURT, icon: 'book' },
+  { id: 'safety-orgs', key: 'safety', ra: 'res-safety', data: SAFETY, icon: 'support' },
+  { id: 'veteran-orgs', key: 'veterans', ra: 'res-veterans', data: VETERANS, icon: 'user' },
+  { id: 'lgbtq-orgs', key: 'lgbtq', ra: 'res-lgbtq', data: LGBTQ, icon: 'like' },
 ]
 
 export default function Resources() {
@@ -523,7 +523,7 @@ export default function Resources() {
           <section className="res-section" key={cat.id} aria-labelledby={cat.id} data-readable>
             <div className="res-section-inner">
               <div className="res-cat-head">
-                <span className="res-cat-chip" style={{ background: cat.accent }} aria-hidden="true">
+                <span className="res-cat-chip" aria-hidden="true">
                   <Icon name={cat.icon} size={24} />
                 </span>
                 <div className="res-cat-headings">
@@ -556,7 +556,7 @@ export default function Resources() {
               <li><strong>{t('res.today.s5.lead')}</strong>{t('res.today.s5.body')}</li>
             </ol>
 
-            <div className="callout callout-burgundy" style={{ marginTop: '1.8rem' }}>
+            <div className="callout callout-burgundy">
               <p className="callout-label">{t('res.today.calloutLabel')}</p>
               <p>{t('res.today.calloutBody')}</p>
             </div>
@@ -572,7 +572,7 @@ export default function Resources() {
             </div>
             <p className="section-sub">{t('res.bring.sub')}</p>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '1rem' }}>
+            <div className="bring-grid">
               {bringCards.map((b, i) => <BringCard key={i} title={b.title} meta={b.meta} items={b.items} />)}
             </div>
           </div>

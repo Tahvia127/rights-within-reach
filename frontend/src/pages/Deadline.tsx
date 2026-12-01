@@ -61,7 +61,7 @@ export default function Deadline() {
       </div>
 
       <div className="section section-cream">
-        <div className="section-inner" style={{ maxWidth: 620 }}>
+        <div className="section-inner deadline-wrap">
           <div className="program-card">
             <div className="deadline-field">
               <label htmlFor="dl-start">{t('deadline.startDate')}</label>
@@ -76,7 +76,7 @@ export default function Deadline() {
               <input type="checkbox" checked={bizOnly} onChange={(e) => setBizOnly(e.target.checked)} />
               <span>{t('deadline.bizOnly')}</span>
             </label>
-            <button type="button" className="btn btn-midnight" style={{ width: '100%', minHeight: '3.2rem' }}
+            <button type="button" className="btn btn-midnight btn-block"
                     onClick={calculate} disabled={!start || !days}>
               {t('deadline.calc')}
             </button>

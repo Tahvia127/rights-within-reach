@@ -54,7 +54,7 @@ export interface TopicPageProps {
 }
 
 export function TopicPage(props: TopicPageProps) {
-  const { parentLabel, eyebrow, title, sub, iconName, accent, quickNav, summary, faqs, programs, steps, referral } = props
+  const { parentLabel, eyebrow, title, sub, iconName, quickNav, summary, faqs, programs, steps, referral } = props
   const { t } = useLanguage()
 
   return (
@@ -69,7 +69,7 @@ export function TopicPage(props: TopicPageProps) {
           <nav className="crumbs" aria-label="Breadcrumb">
             <Link to="/">{t('nav.home')}</Link> · {parentLabel}
           </nav>
-          <div className="topic-hero-icon-wrap" aria-hidden="true" style={accent ? { background: accent } : undefined}>
+          <div className="topic-hero-icon-wrap" aria-hidden="true">
             <Icon name={iconName} size={36} />
           </div>
           <p className="eyebrow">{eyebrow}</p>
@@ -151,15 +151,14 @@ export function TopicPage(props: TopicPageProps) {
                     {p.ctaUrl && (
                       <a
                         href={p.ctaUrl}
-                        className="btn btn-clover external"
+                        className="btn btn-midnight external"
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ fontSize: '0.92rem', padding: '0.65rem 1.1rem', minHeight: 0 }}
                       >
                         {p.cta}
                       </a>
                     )}
-                    {p.meta2 && <span style={{ fontSize: '0.92rem', color: 'var(--mute)' }}>{p.meta2}</span>}
+                    {p.meta2 && <span className="program-meta2">{p.meta2}</span>}
                     <ReadAloud id={`program-${i}`} />
                   </div>
                 </article>
@@ -194,8 +193,8 @@ export function TopicPage(props: TopicPageProps) {
 
             {referral}
 
-            <div style={{ display: 'flex', gap: '0.7rem', marginTop: '1.5rem', flexWrap: 'wrap' }}>
-              <Link to="/resources" className="btn btn-clover">{t('topic.seeAll')}</Link>
+            <div className="help-actions">
+              <Link to="/resources" className="btn btn-midnight">{t('topic.seeAll')}</Link>
               <Link to="/chat" className="btn btn-outline">{t('topic.askAnother')}</Link>
             </div>
           </section>
