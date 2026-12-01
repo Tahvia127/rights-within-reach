@@ -126,7 +126,7 @@ async function axe(page, label) {
   }
   console.log('TAB ORDER:', order.join(' > '));
   if (!/skip/i.test(order[0])) F('keyboard', `first Tab lands on "${order[0]}", not the skip link`);
-  await k.click('a[href="/housing"].row-link'); await k.waitForTimeout(400);
+  await k.click('a[href="/housing"].topic-tile'); await k.waitForTimeout(400);
   if ((await k.evaluate(() => document.activeElement && document.activeElement.id)) !== 'main') F('keyboard', 'focus not moved to main after route change');
   await k.goto(BASE + '/', { waitUntil: 'networkidle' });
   // escape closes speech settings popover?

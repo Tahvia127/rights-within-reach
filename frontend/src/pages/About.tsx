@@ -59,7 +59,7 @@ export default function About() {
           used under the{' '}
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0 license</a>.
         </li>
-        <li>Fonts: Fraunces and DM Sans, used under the SIL Open Font License 1.1.</li>
+        <li>Fonts: Fraunces and Poppins, used under the SIL Open Font License 1.1.</li>
         <li>
           Site software: open source under the MIT License, at{' '}
           <a href={SITE.repo} target="_blank" rel="noopener noreferrer">our GitHub repository</a>.
