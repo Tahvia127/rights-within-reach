@@ -999,6 +999,8 @@ a.row-link:hover .row-arrow { background: var(--color-heading); border-color: va
 .deadline-wrap > * { max-width: 40rem; }
 .deadline-field { display: flex; flex-direction: column; margin-bottom: var(--space-6); }
 .deadline-field label { margin-bottom: var(--space-2); }
+.field-error { margin-top: var(--space-2); font-size: var(--text-sm); color: var(--color-danger); }
+input[aria-invalid="true"] { border-color: var(--color-danger); }
 .deadline-check { display: flex; align-items: center; gap: var(--space-3); margin-bottom: var(--space-6); font-size: var(--text-md); cursor: pointer; }
 .deadline-check input, .consent-check input { width: 1.5rem; height: 1.5rem; flex: none; margin: 0; accent-color: var(--color-accent); }
 .deadline-result { margin-top: var(--space-6); text-align: left; border-left: 3px solid var(--color-success); }
@@ -1242,6 +1244,7 @@ a.row-link:hover .row-arrow { background: var(--color-heading); border-color: va
   .lang-strip::-webkit-scrollbar { display: none; }
   .lang-strip > * { flex: none; }
   .chat-header .back-btn { padding: 0 var(--space-3); }
+  .chat-header .brand { display: none; } /* Back already returns home; keeps the bar inside 375px */
 
   .hero { padding: var(--space-12) var(--gutter); }
   .stats { margin-top: var(--space-12); }

@@ -24,7 +24,8 @@ const LanguageContext = createContext<LanguageContextValue | null>(null)
 // zh/tl/vi cover core labels only; missing keys fall back to English.
 const STRINGS: Record<Language, Record<string, string>> = {
   en: {
-    'home.stats.sources': 'Illinois legal aid and law sources tracked. Every answer cites the ones it used.',
+    'deadline.invalidDays': 'Enter a whole number of days from 1 to 3650.',
+    'home.stats.sources': 'Illinois legal aid and law sources tracked. Answers list the sources they used.',
     'home.stats.orgs': 'Legal aid, government, and nonprofit organizations listed with how to reach them.',
     'home.stats.dailyValue': 'Daily',
     'home.stats.daily': 'Sources are re-checked each morning, and changed legal text is flagged for review.',
@@ -353,7 +354,8 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   es: {
-    'home.stats.sources': 'Fuentes legales y de ayuda legal de Illinois que seguimos. Cada respuesta cita las que usó.',
+    'deadline.invalidDays': 'Escribe un número entero de días, de 1 a 3650.',
+    'home.stats.sources': 'Fuentes legales y de ayuda legal de Illinois que seguimos. Las respuestas indican las fuentes que usaron.',
     'home.stats.orgs': 'Organizaciones de ayuda legal, gobierno y sin fines de lucro, con cómo contactarlas.',
     'home.stats.dailyValue': 'A diario',
     'home.stats.daily': 'Revisamos las fuentes cada mañana y marcamos los textos legales que cambian para revisarlos.',
@@ -682,7 +684,8 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   zh: {
-    'home.stats.sources': '我们跟踪的伊利诺伊州法律援助和法律来源。每个回答都会注明所用来源。',
+    'deadline.invalidDays': '请输入 1 到 3650 之间的整数天数。',
+    'home.stats.sources': '我们跟踪的伊利诺伊州法律援助和法律来源。回答会列出所用的来源。',
     'home.stats.orgs': '列出的法律援助、政府和非营利组织，并附联系方式。',
     'home.stats.dailyValue': '每天',
     'home.stats.daily': '每天早上重新检查来源，并标记有变化的法律条文以供审核。',
@@ -977,7 +980,8 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   tl: {
-    'home.stats.sources': 'Mga pinagkukunang legal at legal aid sa Illinois na sinusubaybayan namin. Bawat sagot ay nagbabanggit ng ginamit nito.',
+    'deadline.invalidDays': 'Maglagay ng buong bilang ng araw mula 1 hanggang 3650.',
+    'home.stats.sources': 'Mga pinagkukunang legal at legal aid sa Illinois na sinusubaybayan namin. Inililista ng mga sagot ang mga pinagkunang ginamit.',
     'home.stats.orgs': 'Mga organisasyon ng legal aid, gobyerno, at nonprofit, kasama kung paano sila makontak.',
     'home.stats.dailyValue': 'Araw-araw',
     'home.stats.daily': 'Sinusuri muli ang mga pinagkukunan tuwing umaga, at minamarkahan ang nagbagong teksto ng batas para repasuhin.',
@@ -1272,7 +1276,8 @@ const STRINGS: Record<Language, Record<string, string>> = {
   },
 
   vi: {
-    'home.stats.sources': 'Nguồn luật và trợ giúp pháp lý của Illinois mà chúng tôi theo dõi. Mỗi câu trả lời đều ghi rõ nguồn đã dùng.',
+    'deadline.invalidDays': 'Nhập số ngày là số nguyên từ 1 đến 3650.',
+    'home.stats.sources': 'Nguồn luật và trợ giúp pháp lý của Illinois mà chúng tôi theo dõi. Các câu trả lời liệt kê nguồn đã dùng.',
     'home.stats.orgs': 'Các tổ chức trợ giúp pháp lý, chính phủ và phi lợi nhuận, kèm cách liên hệ.',
     'home.stats.dailyValue': 'Hằng ngày',
     'home.stats.daily': 'Các nguồn được kiểm tra lại mỗi sáng, và văn bản luật thay đổi được đánh dấu để xem xét.',
@@ -1569,7 +1574,8 @@ const STRINGS: Record<Language, Record<string, string>> = {
   // falls back to English via t(); the "machine-assisted, under review" banner
   // (mt.notice) tells users so. Machine-drafted, pending native review.
   pl: {
-    'home.stats.sources': 'Śledzone źródła prawne i pomocy prawnej w Illinois. Każda odpowiedź podaje użyte źródła.',
+    'deadline.invalidDays': 'Wpisz liczbę całkowitą dni od 1 do 3650.',
+    'home.stats.sources': 'Śledzone źródła prawne i pomocy prawnej w Illinois. Odpowiedzi wymieniają użyte źródła.',
     'home.stats.orgs': 'Organizacje pomocy prawnej, rządowe i non-profit wraz z danymi kontaktowymi.',
     'home.stats.dailyValue': 'Codziennie',
     'home.stats.daily': 'Źródła są sprawdzane każdego ranka, a zmieniony tekst prawa jest oznaczany do przeglądu.',

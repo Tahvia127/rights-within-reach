@@ -91,3 +91,22 @@ Semantic tokens only. Dark mode redefines the same tokens under `.dark`.
 - **Accordion** (`.accordion`, native `<details>`): FAQ questions as ruled rows with a plus/minus marker. The first item starts open.
 - **Numbered steps** (`.step-list`): ruled rows with a light serif `01`, `02` counter instead of filled boxes.
 - Section backgrounds alternate between paper (`--color-bg`), a darker paper band (`.section-paper`), and navy.
+
+## QA before merging UI changes
+
+Run the UI check after any visual change. It lists failures and fixes nothing.
+
+1. One-time setup in `frontend/`: `npm i -D playwright && npx playwright install chromium`.
+2. Start the dev server (`npm run dev`), then run `npm run qa:ui`. Point it at a preview with `BASE=https://... npm run qa:ui`.
+3. Screenshots (1440px and 375px for every route) and `failures.txt` land in `frontend/qa-output/<label>/`, which git ignores.
+
+What it checks:
+
+- No sideways scroll at 375px on any route.
+- axe-core WCAG 2.1 A and AA rules, including 4.5:1 text contrast, in light and dark mode.
+- Every internal link resolves to a route, every `#anchor` has a target, `tel:` and `mailto:` links are well formed. External links are listed in `external.txt` for a manual check.
+- The phone bottom nav reaches every page and no label is clipped.
+- Forms: the deadline calculator rejects empty and invalid input with a visible message and accepts a valid one; chat consent blocks Continue until checked; an empty question cannot be sent; the ZIP field keeps digits only.
+- Keyboard: the first Tab lands on the skip link, every focused element shows a focus ring, focus moves to `main` after a route change, Escape closes the speech settings popover.
+
+Fix failures three at a time and re-run after each batch. Stop after three rounds and write down whatever is left.

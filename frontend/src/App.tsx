@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 
 import wordmarkMidnight from './assets/logos/wordmark-midnight.svg'
@@ -54,6 +54,9 @@ function setMeta(selector: string, attr: 'content' | 'href', value: string) {
 // focus to #main so screen-reader users land at the right place.
 function RouteEffects() {
   const { pathname } = useLocation()
+  // On the first load keep focus at the top of the document so keyboard users
+  // start at the skip link and navigation. Only later route changes move focus.
+  const lastPath = useRef<string | null>(null)
 
   useEffect(() => {
     const meta = PAGE_META[pathname] ?? { title: SITE_NAME, description: DEFAULT_DESCRIPTION }
@@ -68,6 +71,11 @@ function RouteEffects() {
     setMeta('link[rel="canonical"]', 'href', url)
 
     window.scrollTo({ top: 0 })
+    // Compare paths rather than counting runs: React StrictMode runs effects
+    // twice in development.
+    const isFirst = lastPath.current === null || lastPath.current === pathname
+    lastPath.current = pathname
+    if (isFirst) return
     const main = document.getElementById('main')
     if (main) {
       main.setAttribute('tabindex', '-1')
