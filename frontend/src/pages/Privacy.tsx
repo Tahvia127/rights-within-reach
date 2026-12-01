@@ -41,6 +41,16 @@ export default function Privacy() {
         We do not save the text of your question to a database or to our usage log.
       </p>
 
+      <h3>Finding organizations near you</h3>
+      <p>
+        When you use “Find help near me” on the home page or the Resources page, we receive the
+        state and general area you pick, the topic, the language you are using, and your ZIP
+        code if you choose to enter one. The ZIP code is optional. We use these only to choose
+        and sort the organizations we show you. This lookup does not use AI and is not sent to
+        Anthropic. Because these choices travel in the address of the request, they may appear
+        in the request logs kept by our hosting providers (see section 5).
+      </p>
+
       <h3>Usage records</h3>
       <p>
         For each request to our server we record: the date and time, which feature was used,
@@ -61,9 +71,10 @@ export default function Privacy() {
       <p>
         Like every website, our servers receive your IP address and basic browser information
         when your device connects. We use your IP address briefly, in memory, to limit how many
-        requests one connection can send (this protects the service from abuse). The companies
-        that host the site (listed below) also process this information in their own
-        infrastructure logs.
+        requests one connection can send (this protects the service from abuse). Our server is
+        set up not to write IP addresses or request addresses to its own logs. The companies
+        that host the site (listed below) may still record this information in their own
+        infrastructure logs, under their own policies.
       </p>
 
       <h3>Email</h3>
@@ -137,9 +148,10 @@ export default function Privacy() {
       <h2>8. Shared links</h2>
       <p>
         The “Copy link” button on an answer creates a link that contains the text of your
-        question, so that opening it asks the same question again. Anyone who has the link can
-        read the question in it, and it may be saved in browser history and in server logs. Only
-        share a link if you are comfortable with that.
+        question, along with the language, state, area, and topic you chose, so that opening it
+        asks the same question again. It does not include your ZIP code. Anyone who has the link
+        can read the question in it, and it may be saved in browser history and in our hosting
+        providers’ logs. Only share a link if you are comfortable with that.
       </p>
 
       <h2>9. Links to other organizations</h2>

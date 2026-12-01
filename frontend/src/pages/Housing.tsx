@@ -250,7 +250,7 @@ export default function Housing() {
 
 function ReferralCard({ r }: { r: Referral }) {
   return (
-    <aside className="referral" aria-label="Featured referral">
+    <section className="referral" aria-label="Featured referral">
       <div className="referral-sticker" aria-hidden="true">{r.sticker}</div>
       <h3 className="serif referral-title">{r.title}</h3>
       <div className="referral-org">
@@ -277,6 +277,6 @@ function ReferralCard({ r }: { r: Referral }) {
         </a>
         <Link to="/resources" className="btn btn-outline">{r.otherBtn}</Link>
       </div>
-    </aside>
+    </section>
   )
 }

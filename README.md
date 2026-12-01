@@ -43,7 +43,7 @@ Built for the University of Chicago Tech Showcase. Live: **https://www.rightswit
 ```
 backend/     FastAPI app, /ask pipeline, ingestion, retriever, routing, analytics
 frontend/    React app (pages, i18n, speech, components)
-data/        raw sources, Chroma store, eval benchmark, analytics + monitor output
+data/        raw sources (third-party, not MIT: see data/raw/NOTICE.md), Chroma store, eval benchmark, analytics + monitor output
 scripts/     eval, source fetch/monitor, daily ingest, usage report, translation export
 docs/        DEPLOY, TODO, DEMO script, reviewer packets
 ```

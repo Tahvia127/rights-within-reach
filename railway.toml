@@ -6,7 +6,10 @@
 builder = "nixpacks"
 
 [deploy]
-startCommand = "uvicorn backend.main:app --host 0.0.0.0 --port $PORT"
+# --no-access-log: uvicorn's access log would write every client IP and full
+# request URL (including /api/orgs?zip=...) to Railway's logs. The Privacy Policy
+# promises we do not keep IPs or ZIP codes in our records, so keep it off.
+startCommand = "uvicorn backend.main:app --host 0.0.0.0 --port $PORT --no-access-log"
 healthcheckPath = "/health"
 healthcheckTimeout = 300
 restartPolicyType = "on_failure"

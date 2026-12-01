@@ -10,4 +10,5 @@
 cmds = ["python -m backend.ingest.load_to_chroma"]
 
 [start]
-cmd = "uvicorn backend.main:app --host 0.0.0.0 --port $PORT"
+# --no-access-log keeps client IPs and query strings out of the logs (see railway.toml).
+cmd = "uvicorn backend.main:app --host 0.0.0.0 --port $PORT --no-access-log"
