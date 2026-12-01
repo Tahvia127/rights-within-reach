@@ -112,7 +112,7 @@ Run the UI check after any visual change. It lists failures and fixes nothing.
 
 What it checks:
 
-- No sideways scroll at 375px on any route.
+- No sideways scroll at 375, 768, 1024, 1440 or 1920px on any route.
 - axe-core WCAG 2.1 A and AA rules, including 4.5:1 text contrast, in light and dark mode.
 - Every internal link resolves to a route, every `#anchor` has a target, `tel:` and `mailto:` links are well formed. External links are listed in `external.txt` for a manual check.
 - The phone bottom nav reaches every page and no label is clipped.
