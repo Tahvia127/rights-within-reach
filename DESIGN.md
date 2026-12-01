@@ -79,13 +79,20 @@ Only the brand palette: navy, burgundy and warm paper. Semantic tokens only; dar
 
 ## Layout
 
-- Container: `--container` (1152px), gutter 24px (16px phones).
-- Content is left aligned on a single grid. Long-form text is capped at `--prose` (42rem).
-- Below 768px the header links collapse and the bottom nav takes over.
+See [docs/LAYOUT_RESEARCH.md](docs/LAYOUT_RESEARCH.md) for the research and audit behind these rules.
+
+- **One container:** `--container` (72rem, 1152px). Every full-width band (header, sections, page heroes, footer) uses `padding-left/right: var(--page-x)`, which is the gutter on small screens and whatever centers the 1152px column on large ones. Do not add a separate max-width wrapper with its own edges.
+- **Gutter:** `--gutter` grows from 16px on phones to 40px at 1280px and wider.
+- **Section spacing:** `--section-y` grows from 64px to 96px.
+- **Reading column:** long text is capped at `--prose` (42rem, about 60 to 70 characters) and aligned to the container's left edge. Never let body text run past 80 characters.
+- **Breakpoints:** phone up to 767px (bottom nav, one column); tablet 768 to 1023px (header links, stacked splits, two-column grids); desktop 1024px and up (split sections side by side).
+- **Headline sizes** are fluid with `clamp()`, so there are no size jumps at breakpoints.
+- The chat is the one exception: a centered 50rem column.
+- Nothing may scroll sideways at 320px or any wider width.
 
 ## Page patterns
 
-- **Split section** (`.split`): heading block on the left, content on the right. Stacks below 1080px.
+- **Split section** (`.split`): heading block on the left, content on the right. Stacks below 1024px.
 - **Impact numbers** (`.stats`): four speech bubbles (navy, burgundy, outlined paper, sunken paper) with big bold figures. Only use real figures from the project (sources in `data/rights_sources.csv`, organizations on the Resources page).
 - **Topic tiles** (`.topic-tiles`, `.topic-tile`): 2x2 speech bubbles in a checkerboard of fills, each with a bubble-shaped arrow.
 - **Principles band** (`.section-midnight` with `.principles`): navy band with raised bubbles that alternate direction; numbers sit in small burgundy bubbles.
@@ -101,11 +108,11 @@ Run the UI check after any visual change. It lists failures and fixes nothing.
 
 1. One-time setup in `frontend/`: `npm i -D playwright && npx playwright install chromium`.
 2. Start the dev server (`npm run dev`), then run `npm run qa:ui`. Point it at a preview with `BASE=https://... npm run qa:ui`.
-3. Screenshots (1440px and 375px for every route) and `failures.txt` land in `frontend/qa-output/<label>/`, which git ignores.
+3. Screenshots (1440px and 375px for every route; sideways scroll is also checked at 768, 1024 and 1920px) and `failures.txt` land in `frontend/qa-output/<label>/`, which git ignores.
 
 What it checks:
 
-- No sideways scroll at 375px on any route.
+- No sideways scroll at 375, 768, 1024, 1440 or 1920px on any route.
 - axe-core WCAG 2.1 A and AA rules, including 4.5:1 text contrast, in light and dark mode.
 - Every internal link resolves to a route, every `#anchor` has a target, `tel:` and `mailto:` links are well formed. External links are listed in `external.txt` for a manual check.
 - The phone bottom nav reaches every page and no label is clipped.
