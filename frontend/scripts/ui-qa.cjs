@@ -1,4 +1,4 @@
-// UI QA pass: screenshots at 1440px and 375px, sideways scroll, axe-core
+// UI QA pass: screenshots at 1440px and 375px, sideways scroll at 375, 768, 1024, 1440 and 1920px, axe-core
 // accessibility checks (including 4.5:1 contrast) in light and dark mode,
 // internal links and anchors, the phone bottom nav, form validation, and
 // keyboard tab order. It lists failures and fixes nothing.
@@ -41,6 +41,15 @@ async function axe(page, label) {
       if (tag === 'd' || r === '/' || r === '/housing') await axe(p, `${tag} ${r}`);
       const ls = await p.$$eval('a[href]', (as) => as.map((a) => [a.getAttribute('href'), (a.textContent || '').trim().slice(0, 40), a.getAttribute('aria-label')]));
       ls.forEach(([href, text, al]) => { if (!links.has(href)) links.set(href, { from: r, text }); if (!text && !al) F('links', `${r}: link with no text ${href}`); });
+    }
+    await p.close();
+  }
+  // sideways scroll at the in-between widths (tablet, small laptop, wide screen)
+  for (const w of [768, 1024, 1920]) {
+    const p = await b.newPage({ viewport: { width: w, height: 900 } });
+    for (const r of ROUTES) {
+      await p.goto(BASE + r, { waitUntil: 'networkidle' });
+      if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) F('layout ' + w, `${r} scrolls sideways`);
     }
     await p.close();
   }
