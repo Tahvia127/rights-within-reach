@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { LegalPage, ContactEmail } from '../components/LegalPage'
 
 // Every key the site writes to the browser must be listed here. Search the
-// frontend for localStorage / sessionStorage / caches before editing.
+// frontend for localStorage / sessionStorage / caches before editing, and keep
+// the cache name in sync with CACHE in public/sw.js.
 const STORED: { name: string; where: string; purpose: string; kept: string }[] = [
   { name: 'rwr.lang', where: 'Local storage', purpose: 'Remembers the language you picked.', kept: 'Until you clear it' },
   { name: 'rwr.dark', where: 'Local storage', purpose: 'Remembers whether you turned dark mode on or off.', kept: 'Until you clear it' },
@@ -10,7 +11,7 @@ const STORED: { name: string; where: string; purpose: string; kept: string }[] =
   { name: 'rwr.rate', where: 'Local storage', purpose: 'Remembers your read-aloud speed.', kept: 'Until you clear it' },
   { name: 'rwr.voices', where: 'Local storage', purpose: 'Remembers the read-aloud voice you picked for each language.', kept: 'Until you clear it' },
   { name: 'rwr.consent', where: 'Session storage', purpose: 'Remembers that you accepted the notice on the “Ask a question” page, so it is not shown again during the same visit.', kept: 'Until you close the tab' },
-  { name: 'rwr-v1', where: 'Browser cache (service worker)', purpose: 'Keeps a copy of the site’s own pages and files so it loads faster and the topic pages still open without a connection.', kept: 'Until the site updates or you clear it' },
+  { name: 'rwr-v2', where: 'Browser cache (service worker)', purpose: 'Keeps a copy of the site’s own pages and files so it loads faster and the topic pages still open without a connection. The number at the end changes when the site updates, and the old copy is deleted.', kept: 'Until the site updates or you clear it' },
 ]
 
 export default function Cookies() {

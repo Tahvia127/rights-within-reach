@@ -23,13 +23,14 @@ interface DemoMessage {
 }
 
 // Build a shareable /chat URL that reproduces a question (+ its language/triage).
+// The ZIP code is left out on purpose: a shared link should carry as little
+// about the person as possible (see the Privacy Policy, "Shared links").
 function buildShareUrl(m: DemoMessage): string {
   const p = new URLSearchParams({ q: m.user })
   if (m.ask?.lang) p.set('lang', m.ask.lang)
   if (m.ask?.state) p.set('state', m.ask.state)
   if (m.ask?.locality) p.set('locality', m.ask.locality)
   if (m.ask?.area) p.set('area', m.ask.area)
-  if (m.ask?.zip) p.set('zip', m.ask.zip)
   if (m.ask?.subject) p.set('subject', m.ask.subject)
   return `${location.origin}/chat?${p.toString()}`
 }
