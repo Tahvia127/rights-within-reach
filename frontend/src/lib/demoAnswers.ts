@@ -117,6 +117,8 @@ const DEMO_META: DemoMeta[] = [
   },
 ]
 
+// Kept for a future "no match" fallback card; not used yet.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const GENERIC_META: DemoMeta = {
   id: 'generic',
   keywords: [],
