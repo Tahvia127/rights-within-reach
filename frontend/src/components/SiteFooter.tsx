@@ -13,6 +13,9 @@ export function SiteFooter() {
           <div className="footer-wordmark-img" role="img" aria-label="Rights Within Reach" />
           {partner && <p className="partner-powered">{partner.name}. <a href={SITE.url}>{t('partner.poweredBy')}</a></p>}
           <p>{t('footer.tagline')}</p>
+          {SITE.smsNumber && (
+            <p className="footer-textline">{t('footer.textLine').replace('{number}', SITE.smsNumber)}</p>
+          )}
           <div className="footer-contact">
             <a href={`mailto:${SITE.email}`}>{t('footer.email')}</a>
             <a href={SITE.repo} target="_blank" rel="noopener noreferrer">{t('footer.source')}</a>

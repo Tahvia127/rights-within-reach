@@ -11,7 +11,9 @@ export const SITE = {
   location: 'Chicago, Illinois, USA',
   email: 'hello@rightswithinreach.org',
   repo: 'https://github.com/Tahvia127/rights-within-reach',
+  /** Text-line number as people should see it, e.g. '(312) 555-0100'. Empty hides it. */
+  smsNumber: '',
   /** Bump whenever a legal page changes in substance. */
-  legalUpdated: 'December 1, 2026',
+  legalUpdated: 'January 5, 2027',
   copyrightYear: 2026,
 } as const
