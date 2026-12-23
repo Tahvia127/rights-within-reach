@@ -1,3 +1,5 @@
+import { PartnerBrand } from './PartnerBrand'
+import { TranslationNotice } from './TranslationNotice'
 import { NavLink, useNavigate, useLocation } from 'react-router-dom'
 import { useBigText } from './BigTextProvider'
 import { DarkModeToggle } from './DarkModeToggle'
@@ -11,7 +13,7 @@ export function SiteHeader() {
   const navigate = useNavigate()
   const location = useLocation()
   const { toggleBigText, bigText } = useBigText()
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
 
   const isTopic = TOPIC_PATHS.includes(location.pathname)
 
@@ -24,7 +26,7 @@ export function SiteHeader() {
         href="/"
         aria-label={t('brand.homeAria')}
       >
-        <span className="brand-wordmark-img" role="img" aria-label="Rights Within Reach" />
+        <PartnerBrand fallback={<span className="brand-wordmark-img" role="img" aria-label="Rights Within Reach" />} />
       </a>
       <nav className="nav-links" role="navigation" aria-label={t('nav.mainAria')}>
         <NavLink to="/" end className={({ isActive }) => 'nav-collapse' + (isActive ? ' active' : '')}>
@@ -52,9 +54,7 @@ export function SiteHeader() {
         </NavLink>
       </div>
     </header>
-    {language !== 'en' && (
-      <p className="mt-notice" role="note">{t('mt.notice')}</p>
-    )}
+    <TranslationNotice />
     </>
   )
 }

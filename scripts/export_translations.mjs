@@ -38,7 +38,7 @@ for (let i = start; i < src.length; i++) {
 // eslint-disable-next-line no-eval
 const STRINGS = eval('(' + src.slice(start, end) + ')')
 
-const LANGS = { es: 'Spanish', zh: 'Chinese', tl: 'Tagalog', vi: 'Vietnamese' }
+const LANGS = { es: 'Spanish', zh: 'Chinese', tl: 'Tagalog', vi: 'Vietnamese', pl: 'Polish' }
 const en = STRINGS.en
 
 const csvCell = (s) => `"${String(s ?? '').replace(/"/g, '""')}"`

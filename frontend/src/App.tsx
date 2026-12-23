@@ -6,6 +6,8 @@ import wordmarkBone from './assets/logos/wordmark-bone.svg'
 import bubbleMidnight from './assets/logos/bubble-midnight.svg'
 
 import Home from './pages/Home'
+import PartnerHome from './pages/PartnerHome'
+import { usePartner } from './partners/context'
 import Chat from './pages/Chat'
 import Housing from './pages/Housing'
 import Money from './pages/Money'
@@ -99,12 +101,13 @@ function LogoVarsInjector() {
 }
 
 export default function App() {
+  const partner = usePartner()
   return (
     <>
       <LogoVarsInjector />
       <RouteEffects />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={partner ? <PartnerHome /> : <Home />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/housing" element={<Housing />} />
         <Route path="/money" element={<Money />} />

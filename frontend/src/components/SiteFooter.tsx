@@ -1,14 +1,17 @@
 import { Link } from 'react-router-dom'
 import { useLanguage } from '../lib/translations'
 import { SITE } from '../lib/siteInfo'
+import { usePartner } from '../partners/context'
 
 export function SiteFooter() {
   const { t } = useLanguage()
+  const partner = usePartner()
   return (
     <footer className="footer" role="contentinfo">
       <div className="footer-inner">
         <div className="footer-col">
           <div className="footer-wordmark-img" role="img" aria-label="Rights Within Reach" />
+          {partner && <p className="partner-powered">{partner.name}. <a href={SITE.url}>{t('partner.poweredBy')}</a></p>}
           <p>{t('footer.tagline')}</p>
           <div className="footer-contact">
             <a href={`mailto:${SITE.email}`}>{t('footer.email')}</a>

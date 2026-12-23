@@ -1,3 +1,5 @@
+import { PartnerBrand } from './PartnerBrand'
+import { TranslationNotice } from './TranslationNotice'
 import { useNavigate } from 'react-router-dom'
 import { useBigText } from './BigTextProvider'
 import { DarkModeToggle } from './DarkModeToggle'
@@ -16,7 +18,7 @@ interface Props {
 export function ChatHeader({ backTo = '/', onReadAloud, reading = false }: Props) {
   const navigate = useNavigate()
   const { toggleBigText, bigText } = useBigText()
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
 
   return (
     <>
@@ -36,7 +38,7 @@ export function ChatHeader({ backTo = '/', onReadAloud, reading = false }: Props
           href="/"
           aria-label={t('brand.homeAria')}
         >
-          <span className="brand-wordmark-img chat-wordmark" role="img" aria-label="Rights Within Reach" />
+          <PartnerBrand fallback={<span className="brand-wordmark-img chat-wordmark" role="img" aria-label="Rights Within Reach" />} />
         </a>
       </div>
       <div className="chat-header-right">
@@ -61,9 +63,7 @@ export function ChatHeader({ backTo = '/', onReadAloud, reading = false }: Props
         )}
       </div>
     </header>
-    {language !== 'en' && (
-      <p className="mt-notice" role="note">{t('mt.notice')}</p>
-    )}
+    <TranslationNotice aiAnswers />
     </>
   )
 }

@@ -1,0 +1,41 @@
+﻿kind,key,English,Polish,OK or FIX,correction,notes
+menu,first,"Rights Within Reach: free legal information, not legal advice. Typed questions are answered by AI using trusted sources. Reply STOP to stop.","Rights Within Reach: bezpłatne informacje prawne, a nie porady prawne. Na wpisane pytania odpowiada AI na podstawie zaufanych źródeł. Odpowiedz STOP, aby zrezygnować.",,,
+menu,topic,"Pick a topic:
+1 Housing & rent
+2 Money & debt
+3 Home repairs
+4 Benefits","Wybierz temat:
+1 Mieszkanie i czynsz
+2 Pieniądze i długi
+3 Naprawy domu
+4 Świadczenia",,,
+menu,zip,What is your ZIP code? It helps find help near you. Reply 0 to skip.,"Jaki jest Twój kod pocztowy (ZIP)? Pomoże to znaleźć pomoc w pobliżu. Odpowiedz 0, aby pominąć.",,,
+menu,or_type,"Reply with a number, or type your own question.",Odpowiedz numerem lub wpisz własne pytanie.,,,
+menu,wait,"One moment, I'm finding the answer.","Chwileczkę, szukam odpowiedzi.",,,
+menu,more,Reply MENU to start over or TOPIC for another topic.,"Odpowiedz MENU, aby zacząć od nowa, lub TOPIC, aby wybrać inny temat.",,,
+menu,unreviewed,Note: this translation is machine-assisted and still under review.,Uwaga: to tłumaczenie powstało z pomocą maszyny i jest jeszcze sprawdzane.,,,
+menu,help,"Reply MENU to start, LANG to change language, TOPIC to change topic, STOP to stop texts. In an emergency, call 911.","Odpowiedz MENU, aby zacząć, LANG, aby zmienić język, TOPIC, aby zmienić temat, STOP, aby zrezygnować. W nagłych wypadkach dzwoń pod 911.",,,
+menu,error,"Sorry, I can't answer right now. Please try again later or visit rightswithinreach.org.","Przepraszamy, nie mogę teraz odpowiedzieć. Spróbuj później lub odwiedź rightswithinreach.org.",,,
+menu,read_more,Read more:,Więcej:,,,
+menu,help_line,Get help:,Pomoc:,,,
+menu,low,Our sources don't fully cover this. Please check with:,Nasze źródła nie obejmują tego w pełni. Skontaktuj się z:,,,
+glossary,eviction,eviction,eksmisja,,,
+glossary,notice to quit / notice to vacate,notice to quit / notice to vacate,wezwanie do opuszczenia lokalu (wypowiedzenie),,,
+glossary,unlawful detainer,unlawful detainer,postępowanie eksmisyjne,,,
+glossary,lease,lease,umowa najmu,,,
+glossary,landlord,landlord,wynajmujący (właściciel),,,
+glossary,tenant,tenant,najemca (lokator),,,
+glossary,security deposit,security deposit,kaucja,,,
+glossary,warranty of habitability,warranty of habitability,gwarancja odpowiednich warunków mieszkaniowych,,,
+glossary,repair and deduct,repair and deduct,naprawa na koszt wynajmującego (potrącenie z czynszu),,,
+glossary,foreclosure,foreclosure,egzekucja z nieruchomości (przejęcie domu przez bank),,,
+glossary,garnishment,garnishment,zajęcie wynagrodzenia,,,
+glossary,debt collector,debt collector,firma windykacyjna,,,
+glossary,wage claim,wage claim,roszczenie o zaległe wynagrodzenie,,,
+glossary,unpaid wages / wage theft,unpaid wages / wage theft,niewypłacone wynagrodzenie (kradzież płacy),,,
+glossary,overtime,overtime,nadgodziny,,,
+glossary,public benefits,public benefits,świadczenia publiczne,,,
+glossary,SNAP (food stamps),SNAP (food stamps),SNAP (pomoc na żywność),,,
+glossary,Medicaid,Medicaid,Medicaid (ubezpieczenie zdrowotne dla osób o niskich dochodach),,,
+glossary,VA disability compensation,VA disability compensation,odszkodowanie dla weteranów za niepełnosprawność (VA),,,
+glossary,legal aid,legal aid,bezpłatna pomoc prawna,,,
