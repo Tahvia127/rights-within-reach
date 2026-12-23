@@ -38,3 +38,12 @@ resource-review: ## Daily review queue, verify org links + (optional) discover n
 
 retranslate: ## Re-translate UI strings via DeepL/Google (set DEEPL_API_KEY, GOOGLE_TRANSLATE_KEY)
 	@node scripts/retranslate.mjs
+
+sms-sim: ## Try the text line in your terminal (no Twilio needed)
+	@python3 scripts/sms_simulator.py
+
+sms-faqs: ## Rebuild data/sms/faqs.json from the topic pages
+	@node scripts/export_sms_faqs.mjs
+
+review-export: ## Write reviewer CSVs for the text line, FAQs and glossary
+	@python3 -I scripts/export_sms_review.py

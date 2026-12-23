@@ -60,6 +60,17 @@ curl -fsS -m 15 -H 'Content-Type: application/json' -X POST "$API/api/feedback" 
 echo "[8] Frontend serves"
 curl -fsS -m 15 -o /dev/null -w "%{http_code}" "$WEB/" | grep -q 200 && ok "GET $WEB/ -> 200" || bad "frontend not serving 200"
 
+echo "[9] Text line endpoint deployed (unsigned request must be refused)"
+SMS_CODE=$(curl -s -m 15 -o /dev/null -w "%{http_code}" -X POST "$API/api/sms" -d "From=%2B10000000000&Body=hi")
+case "$SMS_CODE" in
+  403) ok "/api/sms refuses unsigned requests (Twilio configured)";;
+  503) ok "/api/sms deployed but Twilio not configured yet (503)";;
+  *)   bad "/api/sms returned $SMS_CODE (expected 403 or 503)";;
+esac
+
+echo "[10] Partner portal serves"
+curl -fsS -m 15 -o /dev/null -w "%{http_code}" "$WEB/p/chicago-tenant-help/" | grep -q 200 && ok "GET $WEB/p/chicago-tenant-help/ -> 200" || bad "partner portal not serving 200"
+
 echo "================================================"
 echo "PASS=$PASS  FAIL=$FAIL"
 [ "$FAIL" -eq 0 ] && echo "🎉 all automated checks passed" || echo "⚠️  fix the ❌ items above"

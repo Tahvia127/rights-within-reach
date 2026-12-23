@@ -6,6 +6,8 @@ fastapi
 uvicorn[standard]
 slowapi          # per-IP rate limiting
 python-dotenv
+python-multipart # Twilio webhooks send form data
+twilio           # text line: webhook signature check + sending replies
 
 # retrieval / RAG
 chromadb         # vector store (data/chroma, collection "rwr_docs")
@@ -18,6 +20,8 @@ anthropic        # /ask answering + question translation
 # ingestion
 beautifulsoup4
 pdfplumber
+pypdf            # used by backend/ingest/parse_pdf.py
+lxml             # parser used by backend/ingest/parse_html.py
 requests
 
 # tests

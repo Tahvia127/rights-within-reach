@@ -15,6 +15,7 @@ from backend.analytics import RequestLoggingMiddleware
 from backend.api.search import router as search_router
 from backend.api.ask import router as ask_router
 from backend.api.orgs import router as orgs_router
+from backend.api.sms import router as sms_router
 
 load_dotenv(os.path.join(os.path.dirname(__file__), ".env"))
 
@@ -61,3 +62,6 @@ def health():
 app.include_router(search_router, prefix="/api")
 app.include_router(ask_router, prefix="/api")
 app.include_router(orgs_router, prefix="/api")
+# Text-message line. No per-IP rate limit here: every text arrives from Twilio's
+# servers, so sms.py throttles per (hashed) phone number instead.
+app.include_router(sms_router, prefix="/api")
