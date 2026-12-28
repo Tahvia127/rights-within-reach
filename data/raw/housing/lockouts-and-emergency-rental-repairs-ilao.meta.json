@@ -1,10 +1,10 @@
 {
   "source_name": "Lockouts and Emergency Rental Repairs (ILAO)",
-  "url": "https://www.illinoislegalaid.org/legal-information/lockouts",
+  "url": "https://www.illinoislegalaid.org/legal-information/lockouts-and-emergency-rental-repairs",
   "topic": "housing",
   "jurisdiction": "illinois",
   "priority": "High",
-  "downloaded_at": "2026-06-25",
+  "downloaded_at": "2026-12-23",
   "file_type": "html",
-  "notes": "illegal lockout remedies"
+  "notes": "illegal lockout remedies; moved from https://www.illinoislegalaid.org/legal-information/lockouts (2026-12-23)"
 }

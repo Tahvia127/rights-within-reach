@@ -15,18 +15,19 @@ interface Props {
 export function ReadAloud({ id, text, dark }: Props) {
   const { t, language } = useLanguage()
   const speech = useSpeechContext()
-  if (!speech.supported) return null
-
   const active = speech.speakingId === id
   const btnRef = useRef<HTMLButtonElement>(null)
 
   // Highlight the readable section while it's being read.
+  // (Hooks run before the early return below, as React requires.)
   useEffect(() => {
     const section = btnRef.current?.closest('[data-readable]')
     if (!section) return
     section.classList.toggle('is-reading-section', active)
     return () => section.classList.remove('is-reading-section')
   }, [active])
+
+  if (!speech.supported) return null
 
   const handleClick = (e: MouseEvent<HTMLButtonElement>) => {
     let toRead = text

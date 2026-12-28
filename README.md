@@ -20,8 +20,15 @@ Built for the University of Chicago Tech Showcase. Live: **https://www.rightswit
   Illinois legal-aid and statute sources. When corpus coverage is thin, it does a live
   web check restricted to an allow-list of gov / legal-aid domains, and reports a
   **confidence** rating (high / medium / low).
-- **Five languages.** English, Spanish, Chinese, Tagalog, Vietnamese — the entire UI and
-  content, with an honest "machine-assisted, under review" banner until native speakers verify.
+- **Six languages.** English, Spanish, Chinese, Tagalog and Vietnamese across the UI and
+  topic pages, plus Polish for the UI and chat (topic pages not yet translated). Each
+  language shows a "machine-assisted" notice until a native speaker reviews it, then
+  names the reviewer and date (`frontend/src/lib/reviewStatus.ts`).
+- **Text line (SMS).** Text the number, pick a language, topic and ZIP, then pick a
+  common question (instant, same text as the topic pages) or type your own (answered by
+  the same `/ask` pipeline). See `backend/api/sms.py`. Off until the Twilio env vars are set.
+- **Partner portals.** An agency's branded version of the site at `/p/<slug>/`, set up
+  with one config entry (`frontend/src/partners/`).
 - **Read aloud, per section.** Browser text-to-speech in the selected language, with
   speed and voice controls.
 - **Safety guardrails.** Out-of-scope questions (immigration, criminal, family law,
@@ -75,6 +82,10 @@ python scripts/eval.py                 # run the safety/quality benchmark (21 ca
 python scripts/daily_ingest.py --dry-run   # preview a source refresh (no writes)
 python scripts/usage_report.py         # summarize analytics (languages, topics, refusals)
 node   scripts/export_translations.mjs # regenerate reviewer CSVs from the UI strings
+node   scripts/export_sms_faqs.mjs     # rebuild data/sms/faqs.json from the topic pages
+python -I scripts/export_sms_review.py # reviewer CSVs: text-line menus, FAQs, glossary
+python -I scripts/import_sms_review.py docs/review/textline/tl.csv --reviewer "Name" --date "Jan 8, 2027"
+python scripts/sms_simulator.py        # try the text line in your terminal, no Twilio needed
 ```
 
 ## Deployment

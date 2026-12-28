@@ -13,7 +13,7 @@ export default function Privacy() {
     >
       <h2>The short version</h2>
       <ul>
-        <li>You do not need an account. We do not ask for your name, email, or phone number.</li>
+        <li>You do not need an account. We do not ask for your name or email. The website does not ask for your phone number; if you use our text line, we receive the number you text from (see section 2).</li>
         <li>We do not use advertising, tracking cookies, or third-party analytics.</li>
         <li>When you ask a question, the text is sent to our server and to our AI provider, Anthropic, so an answer can be written.</li>
         <li>Please do not put names, addresses, Social Security numbers, case numbers, or account numbers in your question.</li>
@@ -51,6 +51,23 @@ export default function Privacy() {
         in the request logs kept by our hosting providers (see section 5).
       </p>
 
+      <h3>Text messages</h3>
+      <p>
+        If you text our number, our text-message provider, Twilio, sends us your phone number
+        and what you write. We use your phone number only to keep track of where you are in the
+        menu. In our server&rsquo;s temporary memory we store it as a one-way scrambled code (a
+        salted hash), not as the number itself, along with the language, topic, and ZIP code you
+        choose. We forget all of this after 30 minutes without a message, or right away if you
+        reply STOP. If you type your own question, it is sent to Anthropic to write the answer,
+        the same way as a question on the website, and the answer is held in temporary memory for
+        up to one hour. We do not save your messages to a database or to our usage log.
+      </p>
+      <p>
+        Twilio keeps its own records of messages, including phone numbers and message text,
+        under its own policies (see section 5). We only reply to messages you send us. We never
+        use your number for marketing. Message and data rates may apply.
+      </p>
+
       <h3>Usage records</h3>
       <p>
         For each request to our server we record: the date and time, which feature was used,
@@ -85,7 +102,7 @@ export default function Privacy() {
 
       <h2>3. Information we do not collect</h2>
       <ul>
-        <li>No account, name, email address, or phone number is required or requested by the site.</li>
+        <li>No account, name, email address, or phone number is required or requested by the website. (The text line receives the number you text from; see section 2.)</li>
         <li>No advertising or cross-site tracking.</li>
         <li>No precise location. We never ask your browser for your location.</li>
         <li>No audio. If you use voice input, your browser turns speech into text; we only receive the text (see section 6).</li>
@@ -109,6 +126,12 @@ export default function Privacy() {
           Anthropic’s published commercial terms say it does not use this kind of data to train
           its models by default. See{' '}
           <a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropic’s privacy policy</a>.
+        </li>
+        <li>
+          <strong>Twilio</strong> (text messaging). Delivers messages between your phone and our
+          server, so it processes your phone number and the text of your messages, and keeps its
+          own message records. See{' '}
+          <a href="https://www.twilio.com/en-us/legal/privacy" target="_blank" rel="noopener noreferrer">Twilio&rsquo;s privacy notice</a>.
         </li>
         <li>
           <strong>Railway</strong> (server hosting). Runs our server, so it processes the
@@ -164,6 +187,7 @@ export default function Privacy() {
       <h2>10. How long we keep information</h2>
       <ul>
         <li>Questions and answers: up to one hour in temporary server memory, then discarded.</li>
+        <li>Text-line conversations: the scrambled phone code and menu choices stay in temporary server memory until 30 minutes pass without a message, or until you reply STOP.</li>
         <li>Usage records: kept in size-limited log files. Older entries are overwritten as new ones are added.</li>
         <li>Emails: as long as needed to reply and keep a record of the conversation.</li>
       </ul>

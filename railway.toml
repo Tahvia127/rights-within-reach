@@ -4,6 +4,17 @@
 
 [build]
 builder = "nixpacks"
+# Only redeploy when something the server uses changes. The daily review bot
+# only writes reports to data/monitor/, and the frontend deploys on Vercel, so
+# those commits no longer trigger a full rebuild (and its usage cost).
+watchPatterns = [
+  "backend/**",
+  "data/**",
+  "!data/monitor/**",
+  "requirements.txt",
+  "railway.toml",
+  "nixpacks.toml",
+]
 
 [deploy]
 # --no-access-log: uvicorn's access log would write every client IP and full

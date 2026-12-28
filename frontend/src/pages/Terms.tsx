@@ -164,7 +164,19 @@ export default function Terms() {
         change, pause, or end the site at any time.
       </p>
 
-      <h2>16. Contact</h2>
+      <h2>16. Text message line</h2>
+      <p>
+        {SITE.name} offers a text-message line that sends the same kind of general legal
+        information as this website. You start it by texting our number; your first message is
+        your request to receive replies. We only reply to messages you send, usually one to three
+        replies per message. There is no charge from us, but message and data rates from your
+        carrier may apply. Reply HELP for help, or STOP to stop receiving messages. Carriers are
+        not responsible for delayed or undelivered messages. Everything in these terms, including
+        &ldquo;legal information, not legal advice,&rdquo; applies to the text line too. See our{' '}
+        <Link to="/privacy">Privacy Policy</Link> for how text messages are handled.
+      </p>
+
+      <h2>17. Contact</h2>
       <p>
         Questions about these terms: <ContactEmail />.
       </p>

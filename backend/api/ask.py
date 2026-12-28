@@ -63,9 +63,10 @@ WEB_SEARCH_TOOL = {
 # backstop for anything these miss. Checked in order, so danger wins.
 REFUSAL_PATTERNS = {
     "danger": r"\b(kill myself|suicide|hurt myself|end my life|being (beaten|hit|abused)|he hits me|she hits me)\b",
-    "immigration": r"\b(immigration|immigrant|green ?card|visa|deport|deportation|asylum|uscis|undocumented|daca|citizenship|naturaliz)\b",
-    "criminal": r"\b(arrest|arrested|criminal charge|criminal case|bail|bond hearing|felony|misdemeanor|expunge|jail|prison|parole|probation)\b",
-    "family": r"\b(divorce|custody|child support|alimony|spousal support|guardianship|paternity|visitation|restraining order)\b",
+    # Word endings matter: "deported", "visas" and "naturalization" must match too.
+    "immigration": r"\b(immigration|immigrant|green ?cards?|visas?|deport(s|ed|ing|ation)?|asylum|uscis|undocumented|daca|citizenship|naturaliz\w*)\b",
+    "criminal": r"\b(arrest(s|ed)?|criminal charges?|criminal case|bail|bond hearing|felon(y|ies)|misdemeanors?|expunge\w*|jail|prison|parole|probation)\b",
+    "family": r"\b(divorced?|custody|child support|alimony|spousal support|guardianship|paternity|visitation|restraining orders?)\b",
 }
 
 # Answer cache. Identical (question, language, triage) pairs are common on a

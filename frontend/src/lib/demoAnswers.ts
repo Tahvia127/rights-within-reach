@@ -64,7 +64,7 @@ const DEMO_META: DemoMeta[] = [
     contact: { name: 'Eviction Help Illinois', phone: '855-631-0811', hours: 'Mon to Fri' },
     sources: [
       { title: 'Illinois Forcible Entry and Detainer Act', section: '735 ILCS 5/9-201 to 9-321', topic: 'housing' },
-      { title: 'Illinois Legal Aid Online', section: 'Eviction: an overview', topic: 'housing', url: 'https://www.illinoislegalaid.org/legal-information/eviction-overview' },
+      { title: 'Illinois Legal Aid Online', section: 'Going to court for an eviction case', topic: 'housing', url: 'https://www.illinoislegalaid.org/legal-information/understanding-eviction-tenant' },
     ],
   },
   {
@@ -117,6 +117,8 @@ const DEMO_META: DemoMeta[] = [
   },
 ]
 
+// Kept for a future "no match" fallback card; not used yet.
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const GENERIC_META: DemoMeta = {
   id: 'generic',
   keywords: [],

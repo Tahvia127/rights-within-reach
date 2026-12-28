@@ -1,0 +1,62 @@
+{
+  "es": {
+    "sms_menus": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    },
+    "ai_answers": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    }
+  },
+  "zh": {
+    "sms_menus": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    },
+    "ai_answers": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    }
+  },
+  "tl": {
+    "sms_menus": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    },
+    "ai_answers": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    }
+  },
+  "vi": {
+    "sms_menus": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    },
+    "ai_answers": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    }
+  },
+  "pl": {
+    "sms_menus": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    },
+    "ai_answers": {
+      "status": "draft",
+      "reviewer": "",
+      "date": ""
+    }
+  }
+}

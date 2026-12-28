@@ -6,6 +6,8 @@ import { BigTextProvider } from './components/BigTextProvider'
 import { DarkModeProvider } from './components/DarkModeProvider'
 import { LanguageProvider } from './lib/translations'
 import { SpeechProvider } from './lib/speech'
+import { partnerFromPath } from './partners'
+import { PartnerProvider } from './partners/PartnerContext'
 // Fonts are bundled with the site (no request to Google Fonts or any third party).
 import '@fontsource-variable/fraunces/full.css'
 import '@fontsource/poppins/400.css'
@@ -21,9 +23,14 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   })
 }
 
+// Partner portals run the whole site under /p/<slug>/ (see partners/index.ts).
+// Setting the router's basename makes every existing link stay inside the portal.
+const partner = partnerFromPath(window.location.pathname)
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={partner ? `/p/${partner.slug}` : undefined}>
+     <PartnerProvider partner={partner}>
       <LanguageProvider>
         <SpeechProvider>
           <BigTextProvider>
@@ -33,6 +40,7 @@ createRoot(document.getElementById('root')!).render(
           </BigTextProvider>
         </SpeechProvider>
       </LanguageProvider>
+     </PartnerProvider>
     </BrowserRouter>
   </StrictMode>,
 )

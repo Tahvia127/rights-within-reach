@@ -15,6 +15,9 @@ per language keyed by the same code used in content.LANGUAGES.
 
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 GLOSSARIES: dict[str, dict[str, str]] = {
     "pl": {
         "eviction": "eksmisja",
@@ -39,6 +42,23 @@ GLOSSARIES: dict[str, dict[str, str]] = {
         "legal aid": "bezpłatna pomoc prawna",
     },
 }
+
+
+# Reviewed glossaries saved by scripts/import_sms_review.py live in
+# data/glossary/<lang>.json ({"english term": "translation"}). They are merged
+# over the blocks above, so a reviewer's choice always wins.
+_GLOSSARY_DIR = Path(__file__).resolve().parents[2] / "data" / "glossary"
+
+
+def _load_reviewed() -> None:
+    if not _GLOSSARY_DIR.exists():
+        return
+    for f in sorted(_GLOSSARY_DIR.glob("*.json")):
+        terms = json.loads(f.read_text(encoding="utf-8"))
+        GLOSSARIES.setdefault(f.stem, {}).update({k: v for k, v in terms.items() if v})
+
+
+_load_reviewed()
 
 
 def glossary_block(language: str) -> str:

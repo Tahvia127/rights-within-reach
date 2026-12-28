@@ -9,6 +9,7 @@ import { MicButton } from '../components/MicButton'
 import { Icon } from '../lib/icons'
 import { ask, sendFeedback, AskResponse } from '../lib/api'
 import { matchDemoAnswer } from '../lib/demoAnswers'
+import { usePartner } from '../partners/context'
 import { useLanguage, Language, orgText } from '../lib/translations'
 import { useSpeech, useSpeechContext } from '../lib/speech'
 
@@ -473,6 +474,7 @@ function TriagePanel({ panelRef, triage, step, setTriage, setStep, speech, langu
   speech: Speech
   language: Language
 }) {
+  const partner = usePartner()
   const { t } = useLanguage()
   const [zipInput, setZipInput] = useState(triage.zip)
 
@@ -546,7 +548,9 @@ function TriagePanel({ panelRef, triage, step, setTriage, setStep, speech, langu
         <div className="triage-step">
           <Prompt promptKey="triage.subject.prompt" />
           <div className="triage-options">
-            {Object.entries(SUBJECT_LABEL).map(([val, key]) => (
+            {Object.entries(SUBJECT_LABEL)
+              .filter(([val]) => !partner || (partner.subjects as string[]).includes(val))
+              .map(([val, key]) => (
               <button key={val} type="button" className="triage-option" onClick={() => { setTriage((p) => ({ ...p, subject: val })); setStep('ready') }}>
                 {t(key)}
               </button>

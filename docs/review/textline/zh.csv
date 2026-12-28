@@ -1,0 +1,73 @@
+﻿kind,key,English,Chinese (Simplified),OK or FIX,correction,notes
+menu,first,"Rights Within Reach: free legal information, not legal advice. Typed questions are answered by AI using trusted sources. Reply STOP to stop.",Rights Within Reach：免费法律信息，不是法律建议。您输入的问题由人工智能根据可靠来源回答。回复 STOP 停止接收短信。,,,
+menu,topic,"Pick a topic:
+1 Housing & rent
+2 Money & debt
+3 Home repairs
+4 Benefits","请选择主题：
+1 住房和租金
+2 金钱和债务
+3 房屋维修
+4 福利",,,
+menu,zip,What is your ZIP code? It helps find help near you. Reply 0 to skip.,您的邮政编码是多少？这有助于为您找到附近的帮助。回复 0 跳过。,,,
+menu,or_type,"Reply with a number, or type your own question.",请回复数字，或输入您自己的问题。,,,
+menu,wait,"One moment, I'm finding the answer.",请稍等，正在查找答案。,,,
+menu,more,Reply MENU to start over or TOPIC for another topic.,回复 MENU 重新开始，或回复 TOPIC 选择其他主题。,,,
+menu,unreviewed,Note: this translation is machine-assisted and still under review.,注意：此翻译由机器辅助完成，仍在审核中。,,,
+menu,help,"Reply MENU to start, LANG to change language, TOPIC to change topic, STOP to stop texts. In an emergency, call 911.",回复 MENU 开始，LANG 更换语言，TOPIC 更换主题，STOP 停止接收短信。紧急情况请拨打 911。,,,
+menu,error,"Sorry, I can't answer right now. Please try again later or visit rightswithinreach.org.",抱歉，现在无法回答。请稍后再试，或访问 rightswithinreach.org。,,,
+menu,read_more,Read more:,了解更多：,,,
+menu,help_line,Get help:,获取帮助：,,,
+menu,low,Our sources don't fully cover this. Please check with:,我们的资料未能完全涵盖此问题。请咨询：,,,
+faq,housing-1.q,How much notice does my landlord need to give to raise my rent?,房东涨租需要提前多久通知我？,,,
+faq,housing-1.a,"In Chicago, written notice must be given 30 days in advance if you have lived there less than 6 months, 60 days if 6 months to 3 years, and 120 days if more than 3 years. Outside Chicago, Illinois state law requires 30 days notice for month-to-month tenancies.",在芝加哥，如果您居住不到6个月，必须提前30天书面通知；居住6个月到3年的需提前60天；居住超过3年的需提前120天。在芝加哥以外，伊利诺伊州法律要求按月租约提前30天通知。,,,Source: Chicago RLTO §5-12-130 and Chicago Fair Notice Ordinance
+faq,housing-2.q,My landlord has not returned my security deposit. What can I do?,房东没有退还我的押金。我能做什么？,,,
+faq,housing-2.a,"In Illinois buildings with 5 or more units, the landlord must send an itemized list of deductions within 30 days of move-out, or return the full deposit within 45 days. A landlord who does not follow this law can be ordered to pay twice the deposit, plus court costs and attorney fees. Chicago's RLTO has similar rules for most Chicago rentals.",在伊利诺伊州有5个或以上单元的楼房中，房东必须在租客搬出后30天内寄出逐项扣款清单，或在45天内退还全部押金。不遵守这项法律的房东可能被判支付押金的两倍，外加诉讼费和律师费。芝加哥的 RLTO 对芝加哥大多数出租房屋有类似规定。,,,Source: Illinois Security Deposit Return Act
+faq,housing-3.q,There is no heat in my apartment. Does my landlord have to fix it?,我的公寓没有暖气。房东必须修吗？,,,
+faq,housing-3.a,"Yes. In Chicago, landlords must provide heat from September 15 through June 1, with minimum temperatures of 68 degrees during the day and 66 degrees at night. If your landlord fails to provide heat, you can call 311, withhold rent in some cases, or sue for damages.",是的。在芝加哥，房东必须从9月15日到6月1日供暖，白天最低68度，夜间最低66度。如果房东不供暖，您可以拨打311、在某些情况下扣留租金，或起诉要求赔偿。,,,Source: Chicago Municipal Code 5-12-110
+faq,housing-4.q,My landlord wants to evict me. How long does the process take?,房东想驱逐我。这个过程需要多长时间？,,,
+faq,housing-4.a,"Generally, evictions in Illinois take between 30 and 90 days from start to finish. Your landlord must first give you written notice (5, 10, or 30 days depending on the reason), then file a court case, and then get a judgment from a judge before the sheriff can remove you. You cannot be locked out without a court order.",一般来说，伊利诺伊州的驱逐从头到尾需要30到90天。房东必须先给您书面通知（根据原因为5天、10天或30天），然后向法院提起诉讼，再由法官作出判决，之后治安官才能将您逐出。没有法院命令，不能把您锁在门外。,,,"Source: Illinois Eviction Act, 735 ILCS 5/9-101"
+faq,money-1.q,How much of my paycheck can be garnished in Illinois?,在伊利诺伊州，我的工资最多可被扣押多少？,,,
+faq,money-1.a,"Illinois law limits wage garnishment to the lesser of 15% of your gross weekly wages, or the amount by which your weekly wages exceed 45 times the state minimum wage. Some types of income are fully exempt, including most public benefits.",伊利诺伊州法律将工资扣押限制为以下两者中较小的金额：您每周总工资的15%，或您每周工资超过州最低工资45倍的部分。某些类型的收入完全豁免，包括大多数公共福利。,,,"Source: Illinois Wage Deduction Act, 735 ILCS 5/12-803"
+faq,money-2.q,Can my utility be shut off in winter?,冬天我的公用事业会被切断吗？,,,
+faq,money-2.a,"Generally, no, if you meet certain conditions. Under Illinois Commerce Commission rules, gas and electric service cannot be disconnected between December 1 and March 31 for households who qualify, have applied for LIHEAP, or are seriously ill.",一般来说不会，如果您符合某些条件。根据伊利诺伊州商业委员会的规定，对于符合条件、已申请 LIHEAP 或患有重病的家庭，燃气和电力服务在12月1日至3月31日之间不能被切断。,,,Source: Illinois Commerce Commission 83 IAC 280
+faq,money-3.q,What is the most a payday lender can charge in Illinois?,在伊利诺伊州，发薪日贷款机构最多能收多少？,,,
+faq,money-3.a,"Under the Illinois Predatory Loan Prevention Act, no consumer loan can carry an annual percentage rate over 36%. Loans that exceed this rate are illegal and unenforceable in Illinois.",根据《伊利诺伊州掠夺性贷款防范法》，任何消费贷款的年百分率不得超过36%。超过此利率的贷款在伊利诺伊州是非法的，且无法强制执行。,,,Source: Illinois Predatory Loan Prevention Act
+faq,money-4.q,A debt collector keeps calling. Are there limits?,催债人不停地打电话。有限制吗？,,,
+faq,money-4.a,"Yes. Debt collectors cannot call before 8 a.m. or after 9 p.m. They cannot threaten you, use obscene language, or call your workplace after you tell them to stop. They must verify the debt in writing if you request it within 30 days.",有。催债人不能在早上8点之前或晚上9点之后打电话。他们不能威胁您、使用污言秽语，或在您告知停止后致电您的工作单位。如果您在30天内提出要求，他们必须以书面形式核实债务。,,,"Source: Fair Debt Collection Practices Act, 15 USC §1692"
+faq,repairs-1.q,I am 65 and need to fix my porch but cannot afford it. Are there programs that help?,我65岁，需要修门廊但负担不起。有帮助的项目吗？,,,
+faq,repairs-1.a,"Yes. In Chicago, the Department of Family and Support Services runs the Small Accessible Repairs for Seniors program for residents 60 and over who earn up to 80% of area median income. The state IHDA Home Repair Program also serves elderly homeowners up to $45,000 in repairs.","有。在芝加哥，家庭与支持服务部为60岁及以上、收入不超过地区中位收入80%的居民开办“老年人小型无障碍维修”项目。州 IHDA 房屋维修项目也为老年房主提供最高 $45,000 的维修。",,,"Source: City of Chicago DFSS, Illinois Housing Development Authority"
+faq,repairs-2.q,My furnace broke in winter. What emergency help is available?,我的炉子在冬天坏了。有什么紧急帮助？,,,
+faq,repairs-2.a,"In Chicago, the Emergency Heating Repair Program offers grants averaging $7,000 for emergency heating system repairs during the cold weather months. LIHEAP also has an emergency furnace component.","在芝加哥，紧急供暖维修项目在寒冷月份为紧急供暖系统维修提供平均 $7,000 的补助。LIHEAP 也有紧急炉子部分。",,,"Source: City of Chicago Department of Housing, Illinois LIHEAP"
+faq,repairs-3.q,I use a wheelchair and need a ramp at my home. Can the city help?,我使用轮椅，家里需要一个坡道。市里能帮忙吗？,,,
+faq,repairs-3.a,"Chicago HomeMod, run by the Mayor's Office for People with Disabilities, provides up to $10,000 in accessibility modifications including ramps, grab bars, and bathroom adaptations. UCP Seguin Ramp Up Foundation also builds ramps for free for income-eligible residents.","由市长残障人士办公室运营的 Chicago HomeMod 提供最高 $10,000 的无障碍改造，包括坡道、扶手和浴室改造。UCP Seguin Ramp Up 基金会也为符合收入条件的居民免费建造坡道。",,,Source: Chicago MOPD HomeMod Program
+faq,repairs-4.q,Is the HAFHR home repair program still open?,HAFHR 房屋维修项目还开放吗？,,,
+faq,repairs-4.a,"No. The Illinois Homeowner Assistance Fund Home Repair Program (HAFHR), which offered up to $60,000 for repairs, is closed to new applicants. Local city and nonprofit home repair programs may still have openings. Check with your city or a housing counseling agency.","不开放。伊利诺伊州房主援助基金房屋维修项目（HAFHR）曾提供最高 $60,000 的维修资助，现已停止接受新申请。当地市政府和非营利组织的房屋维修项目可能仍有名额。请咨询您所在的城市或住房咨询机构。",,,Source: Illinois Housing Development Authority
+faq,benefits-1.q,Who qualifies for SNAP in Illinois?,在伊利诺伊州，谁有资格领取 SNAP？,,,
+faq,benefits-1.a,"Most Illinois households qualify if their gross monthly income is at or below 165% of the federal poverty level, or 200% if someone in the household is 60 or older or has a disability. For one person, 165% is about $2,195 a month (October 2026 to September 2027). Limits change every October. New federal work rules also apply to some adults.","在伊利诺伊州，如果家庭月总收入不超过联邦贫困线的165%，大多数家庭符合资格；如果家中有60岁或以上的成员或残障成员，上限为200%。1人家庭的165%约为每月 $2,195（2026年10月至2027年9月）。限额每年10月调整。新的联邦工作规定也适用于部分成年人。",,,"Source: Illinois Department of Human Services, 89 Ill. Adm. Code 121"
+faq,benefits-2.q,Can immigrants apply for Medicaid in Illinois?,移民可以在伊利诺伊州申请 Medicaid 吗？,,,
+faq,benefits-2.a,"Most lawful permanent residents (green card holders) can get Medicaid after 5 years. Since October 1, 2026, a federal law ended Medicaid for some lawfully present immigrants, such as many refugees and asylees who do not have a green card. Children under 19 (All Kids) and pregnant people (Moms & Babies) can still get coverage regardless of immigration status. Emergency Medicaid still covers emergencies.",大多数合法永久居民（绿卡持有人）在5年后可以获得 Medicaid。自2026年10月1日起，一项联邦法律终止了部分合法居留移民的 Medicaid，例如许多没有绿卡的难民和获得庇护者。19岁以下儿童（All Kids）和孕妇（Moms & Babies）无论移民身份如何仍可获得保险。紧急 Medicaid 仍然覆盖紧急情况。,,,"Source: Illinois Public Aid Code, 305 ILCS 5"
+faq,benefits-3.q,How do I apply for All Kids?,我如何申请 All Kids？,,,
+faq,benefits-3.a,"You can apply online at ABE.illinois.gov, by phone, in person at a Family Community Resource Center, or by mail. All Kids covers all children in Illinois regardless of immigration status, with low or no monthly premiums based on family income.",您可以在 ABE.illinois.gov 在线申请、通过电话、亲自前往 Family Community Resource Center，或邮寄申请。All Kids 覆盖伊利诺伊州所有儿童，不论移民身份，根据家庭收入收取低额或免费的月保费。,,,Source: Illinois All Kids Program
+faq,benefits-4.q,My SNAP benefits were cut off. Can I appeal?,我的 SNAP 福利被切断了。我能上诉吗？,,,
+faq,benefits-4.a,"Yes. You have 90 days from the date of the notice to request an appeal hearing. If you appeal within 10 days, your benefits continue during the appeal. Free legal aid organizations may be able to help you at the hearing.",能。您有从通知日期起90天的时间申请上诉听证会。如果您在10天内上诉，您的福利在上诉期间继续。免费法律援助机构也许可以在听证会上为您提供帮助。,,,"Source: IDHS Appeal Rights, 89 Ill. Adm. Code 14"
+glossary,eviction,eviction,,,,Please supply a translation
+glossary,notice to quit / notice to vacate,notice to quit / notice to vacate,,,,Please supply a translation
+glossary,unlawful detainer,unlawful detainer,,,,Please supply a translation
+glossary,lease,lease,,,,Please supply a translation
+glossary,landlord,landlord,,,,Please supply a translation
+glossary,tenant,tenant,,,,Please supply a translation
+glossary,security deposit,security deposit,,,,Please supply a translation
+glossary,warranty of habitability,warranty of habitability,,,,Please supply a translation
+glossary,repair and deduct,repair and deduct,,,,Please supply a translation
+glossary,foreclosure,foreclosure,,,,Please supply a translation
+glossary,garnishment,garnishment,,,,Please supply a translation
+glossary,debt collector,debt collector,,,,Please supply a translation
+glossary,wage claim,wage claim,,,,Please supply a translation
+glossary,unpaid wages / wage theft,unpaid wages / wage theft,,,,Please supply a translation
+glossary,overtime,overtime,,,,Please supply a translation
+glossary,public benefits,public benefits,,,,Please supply a translation
+glossary,SNAP (food stamps),SNAP (food stamps),,,,Please supply a translation
+glossary,Medicaid,Medicaid,,,,Please supply a translation
+glossary,VA disability compensation,VA disability compensation,,,,Please supply a translation
+glossary,legal aid,legal aid,,,,Please supply a translation

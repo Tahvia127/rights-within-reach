@@ -1480,3 +1480,11 @@ input[aria-invalid="true"] { border-color: var(--color-danger); }
 .topic-content, .res-section, .legal-page, .deadline-page, .mt-notice {
   padding-left: var(--page-x); padding-right: var(--page-x);
 }
+
+/* ---------- Partner portals (/p/<slug>/) ---------- */
+.brand-partner { display: inline-flex; flex-direction: column; line-height: 1.15; }
+.brand-partner-name { font-family: var(--font-heading); font-weight: var(--weight-semibold); font-size: var(--text-md); }
+.brand-partner-sub { font-size: var(--text-xs); opacity: 0.85; }
+.partner-textline { margin-top: 1rem; font-weight: var(--weight-medium); }
+.partner-powered { font-weight: var(--weight-medium); }
+.partner-powered a { color: inherit; }
