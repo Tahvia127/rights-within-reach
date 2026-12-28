@@ -3,7 +3,7 @@
 # decides what to do without silently replacing good legal text with a broken page.
 #
 #   fetch fails or page is suspiciously thin -> keep last-good copy, flag "broken"
-#   >= 99% similar -> leave as-is (no churn)
+#   >= 99% similar, or same words reordered -> leave as-is (no churn)
 #   changed and healthy -> overwrite .html/.meta.json for next deploy
 #   < 90% similar -> still refreshed but flagged for human legal review
 #
@@ -57,7 +57,11 @@ def main() -> None:
             print(f"  KEEP(broken)  {topic}/{name[:38]}: {str(e)[:45]}")
             continue
 
-        ratio = 1.0 if sha(live_text) == sha(cached_text) else similarity(cached_text, live_text)
+        # Same words in a different order (e.g. ILAO's rotating "related content"
+        # sidebar) is not a change; treat it as identical so we don't commit and
+        # redeploy for nothing.
+        same = sha(live_text) == sha(cached_text) or sorted(live_text.split()) == sorted(cached_text.split())
+        ratio = 1.0 if same else similarity(cached_text, live_text)
 
         if ratio >= UNCHANGED_ABOVE:
             unchanged.append(name)
