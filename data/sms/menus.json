@@ -12,7 +12,8 @@
     "error": "Sorry, I can't answer right now. Please try again later or visit rightswithinreach.org.",
     "read_more": "Read more:",
     "help_line": "Get help:",
-    "low": "Our sources don't fully cover this. Please check with:"
+    "low": "Our sources don't fully cover this. Please check with:",
+    "counselor": "Housing counselor who speaks your language:"
   },
   "es": {
     "first": "Rights Within Reach: información legal gratuita, no asesoría legal. Las preguntas escritas las responde una IA usando fuentes confiables. Responde STOP para dejar de recibir mensajes.",
@@ -27,7 +28,8 @@
     "error": "Lo siento, no puedo responder ahora. Inténtalo más tarde o visita rightswithinreach.org.",
     "read_more": "Más información:",
     "help_line": "Ayuda:",
-    "low": "Nuestras fuentes no cubren esto por completo. Consulta con:"
+    "low": "Nuestras fuentes no cubren esto por completo. Consulta con:",
+    "counselor": "Consejero de vivienda que habla español:"
   },
   "zh": {
     "first": "Rights Within Reach：免费法律信息，不是法律建议。您输入的问题由人工智能根据可靠来源回答。回复 STOP 停止接收短信。",
@@ -42,7 +44,8 @@
     "error": "抱歉，现在无法回答。请稍后再试，或访问 rightswithinreach.org。",
     "read_more": "了解更多：",
     "help_line": "获取帮助：",
-    "low": "我们的资料未能完全涵盖此问题。请咨询："
+    "low": "我们的资料未能完全涵盖此问题。请咨询：",
+    "counselor": "会说中文的住房咨询员："
   },
   "tl": {
     "first": "Rights Within Reach: libreng legal na impormasyon, hindi legal na payo. Ang mga tanong na iyong itina-type ay sinasagot ng AI gamit ang mga mapagkakatiwalaang source. I-reply ang STOP para huminto.",
@@ -57,7 +60,8 @@
     "error": "Paumanhin, hindi ako makasagot ngayon. Subukang muli mamaya o bisitahin ang rightswithinreach.org.",
     "read_more": "Magbasa pa:",
     "help_line": "Humingi ng tulong:",
-    "low": "Hindi lubos na sakop ng aming mga source ito. Mangyaring kumonsulta sa:"
+    "low": "Hindi lubos na sakop ng aming mga source ito. Mangyaring kumonsulta sa:",
+    "counselor": "Housing counselor na nagsasalita ng Tagalog:"
   },
   "vi": {
     "first": "Rights Within Reach: thông tin pháp lý miễn phí, không phải tư vấn pháp lý. Câu hỏi bạn tự nhập sẽ được AI trả lời dựa trên các nguồn đáng tin cậy. Trả lời STOP để ngừng nhận tin.",
@@ -72,7 +76,8 @@
     "error": "Xin lỗi, hiện tôi không thể trả lời. Vui lòng thử lại sau hoặc truy cập rightswithinreach.org.",
     "read_more": "Xem thêm:",
     "help_line": "Nhận trợ giúp:",
-    "low": "Các nguồn của chúng tôi chưa bao quát đầy đủ vấn đề này. Vui lòng liên hệ:"
+    "low": "Các nguồn của chúng tôi chưa bao quát đầy đủ vấn đề này. Vui lòng liên hệ:",
+    "counselor": "Tư vấn viên nhà ở nói tiếng Việt:"
   },
   "pl": {
     "first": "Rights Within Reach: bezpłatne informacje prawne, a nie porady prawne. Na wpisane pytania odpowiada AI na podstawie zaufanych źródeł. Odpowiedz STOP, aby zrezygnować.",
@@ -87,6 +92,7 @@
     "error": "Przepraszamy, nie mogę teraz odpowiedzieć. Spróbuj później lub odwiedź rightswithinreach.org.",
     "read_more": "Więcej:",
     "help_line": "Pomoc:",
-    "low": "Nasze źródła nie obejmują tego w pełni. Skontaktuj się z:"
+    "low": "Nasze źródła nie obejmują tego w pełni. Skontaktuj się z:",
+    "counselor": "Doradca mieszkaniowy mówiący po polsku:"
   }
 }

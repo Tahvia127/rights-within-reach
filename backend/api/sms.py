@@ -5,7 +5,8 @@ topic and (optionally) a ZIP code, then either picks a numbered question or
 types their own.
 
 - Numbered questions reply instantly with the same FAQ text the website shows
-  (data/sms/faqs.json), plus the best local org for their ZIP and language.
+  (data/sms/faqs.json), plus the same legal-aid referral the website gives for
+  that topic and area, and (for other languages) a housing counselor who speaks it.
 - Typed questions go through the same /ask pipeline as the website (_handle), so
   refusals, sources, glossary, jurisdiction and referrals all behave the same.
   Twilio gives a webhook about 15 seconds, and /ask can take longer, so the
@@ -37,7 +38,7 @@ from backend.api.sms_content import (
     menus_verified, partner_for_keyword, shorten, topic_menu,
 )
 from backend.services.orgs import find_orgs
-from backend.services.routing import SUBJECT_TO_TOPIC
+from backend.services.routing import SUBJECT_TO_TOPIC, contact_for, resolve_region
 
 router = APIRouter()
 
@@ -210,22 +211,61 @@ def question_menu(c: dict) -> str:
     return "\n".join(x for x in lines if x)
 
 
-def local_org(c: dict) -> dict | None:
-    """Best verified local org for this topic, ZIP and language (Illinois)."""
+# Topics where a HUD housing counselor (data/orgs.csv) is a sensible extra contact.
+_COUNSELOR_TOPICS = {"housing", "housing_repair", "money_debt"}
+_SMALL_WORDS = {"of", "the", "and", "for", "a", "an", "in", "on", "at", "to", "aka"}
+
+
+def nice_name(name: str) -> str:
+    """HUD lists many names in ALL CAPS. Show them in title case, keeping short
+    acronyms (YWCA, NHS, CEDA, NWSHC) as they are."""
+    if not name or name != name.upper():
+        return name
+    out = []
+    for i, word in enumerate(name.split()):
+        core = word.strip("(),.-")
+        if len(core) <= 2 or (len(core) <= 5 and not any(v in core for v in "AEIOU")) or core in {"YWCA", "NACA", "CEDA", "GLCU", "NHS", "NSC", "NID-HCA", "NFP"}:
+            out.append(word)
+        elif i and core.lower() in _SMALL_WORDS:
+            out.append(word.lower())
+        else:
+            out.append("-".join(p.capitalize() for p in word.split("-")))
+    return " ".join(out)
+
+
+def referral(c: dict) -> dict:
+    """The same curated legal-aid contact the website uses for this topic and
+    area (services/routing.py), so the text line and website agree."""
+    topic = SUBJECT_TO_TOPIC.get(c["subject"] or "", "resources")
+    return contact_for(topic, resolve_region(None, c["zip"]), "IL")
+
+
+def counselor(c: dict) -> dict | None:
+    """For non-English speakers, a HUD housing counselor that lists their
+    language, when the topic is one housing counselors handle. data/orgs.csv
+    holds only HUD housing counselors, so it is an extra, never the main referral."""
     topic = SUBJECT_TO_TOPIC.get(c["subject"] or "")
-    orgs = find_orgs(state="IL", topic=topic, language=c["lang"],
-                     zip_code=c["zip"], limit=3)
-    with_phone = [o for o in orgs if o.get("phone")]
-    return (with_phone or orgs or [None])[0]
+    if c["lang"] == "en" or topic not in _COUNSELOR_TOPICS:
+        return None
+    matches = [o for o in find_orgs(state="IL", topic=topic, language=c["lang"],
+                                    zip_code=c["zip"], limit=10)
+               if c["lang"] in o.get("languages", []) and o.get("phone")]
+    # Prefer Chicago-area numbers (312/773/872) so a city caller isn't sent to a suburban line.
+    matches.sort(key=lambda o: 0 if o["phone"][:3] in {"312", "773", "872"} else 1)
+    return matches[0] if matches else None
+
+
+def _contact_line(org: dict) -> str:
+    reach = org.get("phone") or org.get("url") or ""
+    return f"{nice_name(org['name'])}: {reach}".rstrip(": ")
 
 
 def faq_reply(c: dict, row: dict) -> str:
     lang = c["lang"]
-    parts = [row["a"]]
-    org = local_org(c)
-    if org:
-        reach = org.get("phone") or org.get("url") or ""
-        parts.append(f"{menu(lang, 'help_line')} {org['name']}: {reach}".rstrip(": "))
+    parts = [row["a"], f"{menu(lang, 'help_line')} {_contact_line(referral(c))}"]
+    extra = counselor(c)
+    if extra:
+        parts.append(f"{menu(lang, 'counselor')} {_contact_line(extra)}")
     parts.append(f"{menu(lang, 'read_more')} {row['link']}")
     if not is_verified(row):
         parts.append(menu(lang, "unreviewed"))

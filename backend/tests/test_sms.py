@@ -85,6 +85,7 @@ def test_full_walk_to_numbered_answer():
     assert "type your own question" in r.text
     r = text("2")  # security deposit question on the Housing page
     assert "deposit" in r.text.lower()
+    assert "Cook County Legal Aid for Housing" in r.text   # same referral as the website
     assert "rightswithinreach.org/housing" in r.text
     assert "MENU" in r.text
 
@@ -222,3 +223,16 @@ def test_reviewed_glossary_file_overrides_builtin(tmp_path, monkeypatch):
     monkeypatch.setattr(g, "GLOSSARIES", {"pl": {"eviction": "eksmisja"}})
     g._load_reviewed()
     assert "eksmisja (sprawdzone)" in g.glossary_block("pl")
+
+
+def test_referral_matches_website_and_adds_language_counselor():
+    r = walk("hi", "3", "1", "60616", "2")   # Chinese, housing, Chinatown ZIP
+    assert "Cook County Legal Aid for Housing" in r.text
+    assert "会说中文的住房咨询员" in r.text
+    r = walk("hi", "1", "4", "0", "1")       # English benefits: no counselor line
+    assert "Legal Aid Chicago" in r.text and "counselor" not in r.text
+
+
+def test_all_caps_names_are_tidied():
+    assert sms.nice_name("YWCA METROPOLITAN CHICAGO") == "YWCA Metropolitan Chicago"
+    assert sms.nice_name("Legal Aid Chicago") == "Legal Aid Chicago"
