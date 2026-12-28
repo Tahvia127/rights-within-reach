@@ -236,3 +236,14 @@ def test_referral_matches_website_and_adds_language_counselor():
 def test_all_caps_names_are_tidied():
     assert sms.nice_name("YWCA METROPOLITAN CHICAGO") == "YWCA Metropolitan Chicago"
     assert sms.nice_name("Legal Aid Chicago") == "Legal Aid Chicago"
+
+
+@pytest.mark.parametrize("q,cat", [
+    ("Can I get deported?", "immigration"), ("My visas expired", "immigration"),
+    ("How does naturalization work", "immigration"), ("My son was arrested", "criminal"),
+    ("I got divorced last year", "family"), ("He has two felonies", "criminal"),
+])
+def test_refusal_patterns_catch_word_endings(q, cat):
+    import re
+    from backend.api.ask import REFUSAL_PATTERNS
+    assert re.search(REFUSAL_PATTERNS[cat], q.lower())
