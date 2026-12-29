@@ -69,6 +69,14 @@ REFUSAL_PATTERNS = {
     "family": r"\b(divorced?|custody|child support|alimony|spousal support|guardianship|paternity|visitation|restraining orders?)\b",
 }
 
+# A landlord threatening a tenant over immigration status is a housing question:
+# the Illinois Immigrant Tenant Protection Act bans it, and our sources cover it.
+# So when the question is about a landlord or rental, a plain mention of
+# immigration status is not refused. Questions about deportation, visas, green
+# cards, asylum, DACA, USCIS or naturalization still go to immigration help.
+_HOUSING_CONTEXT = r"\b(landlords?|property managers?|tenants?|lease|rent(al|ing)?|apartments?|evict\w*)\b"
+_IMMIGRATION_CASE = r"\b(green ?cards?|visas?|deport\w*|asylum|uscis|daca|naturaliz\w*)\b"
+
 # Answer cache. Identical (question, language, triage) pairs are common on a
 # public tool, so serving repeats from memory saves a Claude call.
 # Single process, time-limited, size-capped.
@@ -220,6 +228,9 @@ def _category(question: str) -> str | None:
     q = question.lower()
     for cat, pattern in REFUSAL_PATTERNS.items():
         if re.search(pattern, q):
+            if (cat == "immigration" and re.search(_HOUSING_CONTEXT, q)
+                    and not re.search(_IMMIGRATION_CASE, q)):
+                continue  # landlord immigration threat: answer as housing
             return cat
     return None
 

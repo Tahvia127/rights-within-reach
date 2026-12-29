@@ -22,7 +22,29 @@ concurrency:
   group: daily-ingest
 
 jobs:
+  # Showcase freeze: scheduled runs skip these Central-time dates, so nothing
+  # commits to main or redeploys the server on demo days. Manual runs still work.
+  # Edit or empty FREEZE_DATES to change it.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          FREEZE_DATES: "2027-01-19 2027-01-20"
+        run: |
+          TODAY="$(TZ=America/Chicago date +%F)"
+          if [ "${{ github.event_name }}" = "schedule" ] && [[ " $FREEZE_DATES " == *" $TODAY "* ]]; then
+            echo "Showcase freeze on $TODAY, skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   ingest:
+    needs: gate
+    if: needs.gate.outputs.skip != 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

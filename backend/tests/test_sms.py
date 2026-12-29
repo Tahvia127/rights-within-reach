@@ -247,3 +247,17 @@ def test_refusal_patterns_catch_word_endings(q, cat):
     import re
     from backend.api.ask import REFUSAL_PATTERNS
     assert re.search(REFUSAL_PATTERNS[cat], q.lower())
+
+
+@pytest.mark.parametrize("q,expected", [
+    ("My landlord threatened to call immigration on me", None),
+    ("My landlord says he will report me because I'm undocumented", None),
+    ("Can my landlord ask about my immigration status?", None),
+    ("Can I get deported if I report my landlord?", "immigration"),
+    ("My landlord took my green card", "immigration"),
+    ("Can immigration come to my job?", "immigration"),
+    ("Can immigrants get Medicaid?", None),
+])
+def test_landlord_immigration_threats_are_housing(q, expected):
+    from backend.api.ask import _category
+    assert _category(q) == expected
